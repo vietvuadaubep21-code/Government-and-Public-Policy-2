@@ -1,0 +1,2824 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="bauhaus">
+  <title>PEC3027-E — Ôn tập &amp; Luyện thi Tự luận Chính phủ và Chính sách công</title>
+
+  <!-- Approved Fonts (Google Fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
+  <!-- KaTeX (Math Formulas for CBA PV & NPV) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/contrib/auto-render.min.js"></script>
+
+  <!-- Chart.js & Lucide Icons -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Editorial Doodle & Retro Browser Palette */
+      --background: #FAFAFA;
+      --surface-container-low: #FFFFFF;
+      --surface-container: #F2F2EF;
+      --surface-container-high: #E8E8E4;
+      --surface-coral-tint: #FFF1F1;
+
+      /* Ink */
+      --on-surface: #2D2D2D;
+      --ink-black: #000000;
+      --on-surface-variant: #525252;
+
+      /* Lines & Borders */
+      --outline: #000000;
+      --outline-variant: #D0D0CC;
+
+      /* Accents */
+      --primary: #000000;
+      --on-primary: #FFFFFF;
+      --primary-container: #FB454A;
+      --on-primary-container: #000000;
+      --coral: #FB454A;
+      --coral-text: #C41E24;
+      --secondary: #FB454A;
+      --tertiary: #000000;
+      --error: #C41E24;
+      --on-error: #FFFFFF;
+
+      /* Semantic */
+      --positive: #157F3D;
+      --positive-bg: #EAF6EE;
+      --warning: #92400E;
+      --warning-bg: #FEF6E6;
+      --focus: #FB454A;
+
+      /* Data series */
+      --data-1: #FB454A;
+      --data-2: #000000;
+      --data-3: #525252;
+      --data-4: #157F3D;
+      --data-context: #D0D0CC;
+
+      /* Typography */
+      --font-headline: 'Space Grotesk', 'Inter', sans-serif;
+      --font-body: 'JetBrains Mono', monospace;
+      --font-sans: 'Inter', sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.15rem, 1.35rem + 2.8vw, 3.35rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.15rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.35rem);
+      --body-size: clamp(0.96875rem, 0.94rem + 0.12vw, 1.03125rem);
+      --label-size: 0.78rem;
+
+      /* Shape (Square 0px editorial cards) */
+      --rounded: 0px;
+      --rounded-lg: 0px;
+      --rounded-full: 0px;
+
+      /* Style effects */
+      --border-thin: 1px solid var(--outline);
+      --border-browser: 2px solid var(--coral);
+      --offset-shadow: 4px 4px 0 var(--ink-black);
+      --offset-shadow-coral: 4px 4px 0 var(--coral);
+      --offset-shadow-sm: 2px 2px 0 var(--ink-black);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    /* Language Visibility Engine (3 Modes: vi, en, bi) */
+    body[data-lang="vi"] .t-en,
+    body[data-lang="vi"] .b-en { display: none; }
+    body[data-lang="en"] .t-vi,
+    body[data-lang="en"] .b-vi { display: none; }
+
+    body[data-lang="bi"] .t-en {
+      color: var(--on-surface-variant);
+      font-weight: 400;
+    }
+    body[data-lang="bi"] .t-en::before {
+      content: " / ";
+      color: var(--coral-text);
+      font-weight: 700;
+    }
+    body[data-lang="bi"] .b-en {
+      display: block;
+      margin-top: var(--space-xs);
+      padding-top: var(--space-xs);
+      border-top: 1px dashed var(--outline-variant);
+      color: var(--on-surface-variant);
+      font-size: 0.92em;
+    }
+    body[data-lang="bi"] .b-en::before {
+      content: "[EN] ";
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--coral-text);
+    }
+
+    /* Main Container */
+    .page-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: var(--space-lg) var(--space-md) var(--space-3xl);
+      display: grid;
+      gap: var(--space-xl);
+    }
+    .page-shell * { min-width: 0; }
+
+    /* Retro Browser Window Component */
+    .retro-browser {
+      background: var(--surface-container-low);
+      border: var(--border-browser);
+      box-shadow: var(--offset-shadow-coral);
+      position: relative;
+    }
+    .retro-browser--ink {
+      border: 2px solid var(--ink-black);
+      box-shadow: var(--offset-shadow);
+    }
+    .browser-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border-bottom: var(--border-browser);
+    }
+    .retro-browser--ink .browser-bar {
+      border-bottom: 2px solid var(--ink-black);
+    }
+    .browser-controls {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .win-dot {
+      width: 12px;
+      height: 12px;
+      border: var(--border-thin);
+      display: inline-block;
+    }
+    .win-dot--coral { background: var(--coral); }
+    .win-dot--paper { background: var(--surface-container-low); }
+    .win-dot--ink { background: var(--ink-black); }
+
+    .browser-address {
+      flex: 1 1 220px;
+      background: var(--surface-container-low);
+      border: var(--border-thin);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--ink-black);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .browser-badge {
+      background: var(--coral);
+      color: var(--ink-black);
+      border: var(--border-thin);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .browser-body {
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    /* Typography */
+    .display-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+      text-transform: uppercase;
+      color: var(--ink-black);
+      margin: 0;
+    }
+    .section-heading {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.12;
+      letter-spacing: -0.015em;
+      text-transform: uppercase;
+      color: var(--ink-black);
+      margin: 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .sub-heading {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      text-transform: uppercase;
+      color: var(--ink-black);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--coral-text);
+      margin: 0;
+    }
+    .prose-lead {
+      font-size: 1.05rem;
+      max-width: 68ch;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    /* Hand-Drawn Doodle Motifs (Coral #FB454A SVG) */
+    .doodle-inline {
+      display: inline-block;
+      vertical-align: middle;
+      color: var(--coral);
+      flex-shrink: 0;
+    }
+    .wavy-underline {
+      display: inline-block;
+      position: relative;
+      padding-bottom: var(--space-xs);
+    }
+    .wavy-svg {
+      display: block;
+      width: 100%;
+      height: 10px;
+      margin-top: var(--space-xs);
+    }
+
+    /* Top Control & Language Bar (Static, clear, accessible) */
+    .control-strip {
+      background: var(--surface-container-low);
+      border: var(--border-thin);
+      box-shadow: var(--offset-shadow);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .lang-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .lang-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--ink-black);
+    }
+
+    /* Buttons & Interactive Controls */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: var(--border-thin);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--ink-black);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: var(--offset-shadow-sm);
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+    }
+    .btn:hover {
+      background: var(--surface-coral-tint);
+      transform: translate(-1px, -1px);
+      box-shadow: var(--offset-shadow);
+    }
+    .btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: none;
+    }
+    .btn.is-active, .btn--coral {
+      background: var(--coral);
+      color: var(--ink-black);
+    }
+    .btn--ink {
+      background: var(--ink-black);
+      color: var(--on-primary);
+    }
+    .btn--ink:hover {
+      background: var(--on-surface);
+      color: var(--on-primary);
+    }
+    .btn:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Nav Jump Links */
+    .chapter-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+    }
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--border-thin);
+      background: var(--background);
+      color: var(--ink-black);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-pill:hover {
+      background: var(--coral);
+      color: var(--ink-black);
+    }
+
+    /* Progress Bar */
+    .progress-cluster {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .progress-track {
+      width: 140px;
+      height: 14px;
+      border: var(--border-thin);
+      background: var(--background);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--coral);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* 1px Square Black-Bordered Cards & Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .grid-asym {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .card {
+      background: var(--surface-container-low);
+      border: var(--border-thin);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+    .card--paper {
+      background: var(--background);
+    }
+    .card--coral-edge {
+      border-left: 5px solid var(--coral);
+      background: var(--surface-coral-tint);
+    }
+    .card--ink-edge {
+      border-left: 5px solid var(--ink-black);
+      background: var(--surface-container);
+    }
+    .card-header-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .tag {
+      display: inline-block;
+      border: var(--border-thin);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      background: var(--surface-container);
+      color: var(--ink-black);
+    }
+    .tag--coral {
+      background: var(--coral);
+      color: var(--ink-black);
+    }
+    .tag--ink {
+      background: var(--ink-black);
+      color: var(--on-primary);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--border-thin);
+      background: var(--surface-container-low);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.92rem;
+    }
+    thead th {
+      background: var(--surface-container);
+      border-bottom: 2px solid var(--ink-black);
+      border-right: var(--border-thin);
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-headline);
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: var(--label-size);
+      color: var(--ink-black);
+    }
+    thead th:last-child { border-right: 0; }
+    tbody td {
+      border-bottom: 1px solid var(--outline-variant);
+      border-right: 1px solid var(--outline-variant);
+      padding: var(--space-sm) var(--space-md);
+      vertical-align: top;
+    }
+    tbody td:last-child { border-right: 0; }
+    tbody tr:last-child td { border-bottom: 0; }
+    .num { font-variant-numeric: tabular-nums; font-weight: 700; }
+
+    /* Interactive Tabs & Steppers */
+    .tab-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .step-stage-btn {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--border-thin);
+      background: var(--surface-container-low);
+      cursor: pointer;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .step-stage-btn:hover { background: var(--surface-coral-tint); }
+    .step-stage-btn.is-active {
+      background: var(--coral);
+      color: var(--ink-black);
+      box-shadow: var(--offset-shadow-sm);
+    }
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border: var(--border-thin);
+      background: var(--ink-black);
+      color: var(--on-primary);
+      flex-shrink: 0;
+    }
+
+    /* Study Checkboxes */
+    .topic-check {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0 var(--space-sm);
+      border: var(--border-thin);
+      background: var(--background);
+      cursor: pointer;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .topic-check input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--ink-black);
+      cursor: pointer;
+    }
+    .topic-check.is-done {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+
+    /* Form Controls (CBA Calculator & Essay Practice Pad) */
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--ink-black);
+    }
+    .input-box, .textarea-box {
+      width: 100%;
+      border: var(--border-thin);
+      background: var(--surface-container-low);
+      padding: var(--space-sm);
+      color: var(--ink-black);
+      border-radius: 0;
+    }
+    .textarea-box {
+      min-height: 180px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+    .range-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 92px;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--coral);
+      min-height: 44px;
+      cursor: pointer;
+    }
+
+    /* Chart Containers */
+    .chart-box {
+      min-height: 270px;
+      position: relative;
+      border: var(--border-thin);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+    }
+
+    /* Collapsible Details */
+    details.doodle-details {
+      border: var(--border-thin);
+      background: var(--background);
+    }
+    details.doodle-details summary {
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-headline);
+      font-weight: 700;
+      text-transform: uppercase;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 44px;
+      background: var(--surface-container);
+    }
+    details.doodle-details[open] summary {
+      border-bottom: var(--border-thin);
+      background: var(--surface-coral-tint);
+    }
+    .details-body {
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    /* Lists */
+    ul.clean-list, ol.clean-list {
+      margin: 0;
+      padding-left: 1.35rem;
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .status-banner {
+      padding: var(--space-sm) var(--space-md);
+      border: var(--border-thin);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .status-banner--ok {
+      background: var(--positive-bg);
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+    .status-banner--warn {
+      background: var(--warning-bg);
+      color: var(--warning);
+      border-color: var(--warning);
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 820px) {
+      .grid-asym {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-shell {
+        padding: var(--space-sm) var(--space-sm) var(--space-2xl);
+        gap: var(--space-lg);
+      }
+      .browser-body {
+        padding: var(--space-md);
+      }
+      .range-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body data-lang="vi">
+  <div class="page-shell">
+
+    <!-- STATIC EDITORIAL HEADER + RETRO UTILITY STRIP -->
+    <header class="retro-browser">
+      <div class="browser-bar">
+        <div class="browser-controls" aria-hidden="true">
+          <span class="win-dot win-dot--coral"></span>
+          <span class="win-dot win-dot--paper"></span>
+          <span class="win-dot win-dot--ink"></span>
+        </div>
+        <div class="browser-address">pec3027e://final-exam-revision/editorial-workspace</div>
+        <span class="browser-badge">PEC3027-E · 120 MIN</span>
+      </div>
+
+      <div class="browser-body">
+        <div class="grid-asym">
+          <div>
+            <p class="kicker">
+              <span class="t-vi">CẨM NANG ÔN TẬP &amp; LUYỆN THI TỰ LUẬN CUỐI KỲ</span>
+              <span class="t-en">FINAL EXAM REVISION &amp; ESSAY LAB</span>
+            </p>
+            <h1 class="display-title">
+              <span class="t-vi">CHÍNH PHỦ &amp; <span class="wavy-underline">CHÍNH SÁCH CÔNG<svg class="wavy-svg" viewBox="0 0 240 10" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M2 6 C 20 1, 35 9, 55 5 C 75 1, 90 9, 110 5 C 130 1, 145 9, 165 5 C 185 1, 200 9, 220 5 L 238 4" stroke="var(--coral)" stroke-width="2.5" stroke-linecap="round"/></svg></span></span>
+              <span class="t-en">GOVERNMENT &amp; PUBLIC POLICY</span>
+              <svg class="doodle-inline" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M16 2 L19 13 L30 16 L19 19 L16 30 L13 19 L2 16 L13 13 Z" fill="var(--coral)" stroke="var(--ink-black)" stroke-width="1.2"/>
+              </svg>
+            </h1>
+            <p class="prose-lead" style="margin-top: var(--space-md);">
+              <span class="b-vi">Đồng bộ toàn diện với Đề cương Ôn tập Cuối kỳ và Final Exam Revision (PEC3027-E): bao quát trọn vẹn 4 Chương lý thuyết cốt lõi, công cụ phân tích CBA/CEA, hệ thống chính trị Việt Nam, cùng phòng luyện viết tự luận Part I &amp; Case Study Part II.</span>
+              <span class="b-en">Synchronized with the PEC3027-E Final Exam Revision Outline: covering all 4 core chapters, CBA/CEA analytical tools, Vietnam's political institutions, and interactive Part I &amp; Part II Case Study essay practice.</span>
+            </p>
+          </div>
+
+          <!-- Quick Exam Telemetry Card -->
+          <div class="card card--coral-edge">
+            <div class="card-header-row">
+              <span class="tag tag--coral">
+                <span class="t-vi">CẤU TRÚC THI</span>
+                <span class="t-en">EXAM SPEC</span>
+              </span>
+              <svg width="26" height="26" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M13 1V6M13 20V25M1 13H6M20 13H25M4.5 4.5L8 8M18 18L21.5 21.5M21.5 4.5L18 8M8 18L4.5 21.5" stroke="var(--coral)" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-sm);">
+              <div>
+                <div class="kicker"><span class="t-vi">THỜI LƯỢNG</span><span class="t-en">DURATION</span></div>
+                <div style="font-family: var(--font-headline); font-size: 1.85rem; font-weight: 700; color: var(--ink-black);">120'</div>
+              </div>
+              <div>
+                <div class="kicker"><span class="t-vi">TỔNG ĐIỂM</span><span class="t-en">TOTAL SCORE</span></div>
+                <div style="font-family: var(--font-headline); font-size: 1.85rem; font-weight: 700; color: var(--ink-black);">100</div>
+              </div>
+            </div>
+            <div style="font-size: 0.85rem; color: var(--on-surface);">
+              <span class="b-vi">4 câu hỏi tự luận (20 + 25 + 25 + 30 điểm). Mỗi câu gồm 2 phần (a + b) kết hợp lý thuyết, vận dụng thực tế và phân tích tình huống.</span>
+              <span class="b-en">4 written questions (20 + 25 + 25 + 30 pts). Each has two parts (a + b) combining recall, practical application, and case analysis.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- CONTROL STRIP: 3-MODE LANGUAGE SWITCHER + PROGRESS + NAVIGATION -->
+    <nav class="control-strip" aria-label="Điều hướng và chuyển đổi ngôn ngữ">
+      <div class="control-row">
+        <div class="lang-group" role="group" aria-label="Chế độ ngôn ngữ">
+          <span class="lang-label">
+            <i data-lucide="languages" style="width:16px;height:16px;vertical-align:middle;"></i>
+            <span class="t-vi">NGÔN NGỮ:</span>
+            <span class="t-en">LANGUAGE:</span>
+          </span>
+          <button type="button" class="btn is-active" id="lang-btn-vi" onclick="setLanguage('vi')">Tiếng Việt</button>
+          <button type="button" class="btn" id="lang-btn-en" onclick="setLanguage('en')">English</button>
+          <button type="button" class="btn" id="lang-btn-bi" onclick="setLanguage('bi')">Song ngữ Anh–Việt</button>
+        </div>
+
+        <div class="progress-cluster">
+          <span class="lang-label" id="progress-text">0 / 6 MỤC ĐÃ ÔN</span>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+          <button type="button" class="btn" id="btn-export-notes" onclick="exportStudyNotes()">
+            <i data-lucide="download" style="width:15px;height:15px;"></i>
+            <span class="t-vi">XUẤT BÀI LÀM</span>
+            <span class="t-en">EXPORT</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="chapter-nav">
+        <a class="nav-pill" href="#sec-blueprint">0. <span class="t-vi">Cấu trúc Đề thi</span><span class="t-en">Exam Blueprint</span></a>
+        <a class="nav-pill" href="#sec-ch1">1. <span class="t-vi">Ch.1 Tổng quan CSC</span><span class="t-en">Ch.1 Policy Overview</span></a>
+        <a class="nav-pill" href="#sec-ch2">2. <span class="t-vi">Ch.2 Chính phủ</span><span class="t-en">Ch.2 Government</span></a>
+        <a class="nav-pill" href="#sec-ch3">3. <span class="t-vi">Ch.3 Vai trò &amp; Chu trình</span><span class="t-en">Ch.3 Policy Analysis</span></a>
+        <a class="nav-pill" href="#sec-ch4">4. <span class="t-vi">Ch.4 Chính phủ VN</span><span class="t-en">Ch.4 Vietnam Gov</span></a>
+        <a class="nav-pill" href="#sec-practice" style="background: var(--coral);">5. <span class="t-vi">Luyện thi Part I &amp; II</span><span class="t-en">Exam Lab</span></a>
+      </div>
+    </nav>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 0: FINAL EXAM BLUEPRINT (120 MINUTES)                       -->
+    <!-- =================================================================== -->
+    <section id="sec-blueprint" class="retro-browser retro-browser--ink reveal">
+      <div class="browser-bar">
+        <div class="browser-controls" aria-hidden="true">
+          <span class="win-dot win-dot--ink"></span>
+          <span class="win-dot win-dot--paper"></span>
+          <span class="win-dot win-dot--coral"></span>
+        </div>
+        <div class="browser-address">pec3027e://00-exam-blueprint-120min</div>
+        <label class="topic-check" id="chk-wrap-0">
+          <input type="checkbox" id="chk-0" onchange="toggleTopic('chk-0')">
+          <span class="t-vi">ĐÃ NẮM CẤU TRÚC</span>
+          <span class="t-en">MASTERED</span>
+        </label>
+      </div>
+
+      <div class="browser-body">
+        <h2 class="section-heading">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" fill="var(--coral)"/>
+          </svg>
+          <span class="t-vi">0. PHÂN TÍCH CẤU TRÚC ĐỀ THI CUỐI KỲ (120 PHÚT)</span>
+          <span class="t-en">0. FINAL EXAM STRUCTURE &amp; TIME ALLOCATION (120 MIN)</span>
+        </h2>
+
+        <div class="grid-asym">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th><span class="t-vi">Câu</span><span class="t-en">Q</span></th>
+                  <th><span class="t-vi">Nội dung trọng tâm</span><span class="t-en">Content Block</span></th>
+                  <th><span class="t-vi">Điểm</span><span class="t-en">Pts</span></th>
+                  <th>a + b</th>
+                  <th><span class="t-vi">Phút</span><span class="t-en">Min</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="num">Q1</td>
+                  <td>
+                    <span class="b-vi"><strong>Chương 1:</strong> Tổng quan về Chính sách công (Mục tiêu, Công cụ, Chu trình)</span>
+                    <span class="b-en"><strong>Chapter 1:</strong> Overview of Public Policy (Goals, Instruments, Cycle)</span>
+                  </td>
+                  <td class="num">20</td>
+                  <td class="num">10 + 10</td>
+                  <td class="num">25'</td>
+                </tr>
+                <tr>
+                  <td class="num">Q2</td>
+                  <td>
+                    <span class="b-vi"><strong>Chương 2:</strong> Tổ chức và Hoạt động của Chính phủ</span>
+                    <span class="b-en"><strong>Chapter 2:</strong> Organisation and Operation of Government</span>
+                  </td>
+                  <td class="num">25</td>
+                  <td class="num">15 + 10</td>
+                  <td class="num">25'</td>
+                </tr>
+                <tr>
+                  <td class="num">Q3</td>
+                  <td>
+                    <span class="b-vi"><strong>Chương 3:</strong> Vai trò Chính phủ trong Chu trình Chính sách công</span>
+                    <span class="b-en"><strong>Chapter 3:</strong> The Role of Government in the Public Policy Cycle</span>
+                  </td>
+                  <td class="num">25</td>
+                  <td class="num">10 + 15</td>
+                  <td class="num">35'</td>
+                </tr>
+                <tr>
+                  <td class="num">Q4</td>
+                  <td>
+                    <span class="b-vi"><strong>Chương 4 &amp; Case Study:</strong> Chính phủ Việt Nam và Chính sách công</span>
+                    <span class="b-en"><strong>Chapter 4 &amp; Case Study:</strong> The Government of Vietnam and Public Policy</span>
+                  </td>
+                  <td class="num">30</td>
+                  <td class="num">15 + 15</td>
+                  <td class="num">35'</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="chart-box">
+            <div class="kicker" style="margin-bottom: var(--space-xs);">
+              <span class="t-vi">BIỂU ĐỒ TỶ TRỌNG ĐIỂM &amp; THỜI GIAN</span>
+              <span class="t-en">POINTS &amp; MINUTES ALLOCATION</span>
+            </div>
+            <div style="position: relative; height: 220px; width: 100%;">
+              <canvas id="examBlueprintChart" aria-label="Biểu đồ phân bổ điểm và thời gian đề thi 120 phút"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card card--coral-edge">
+            <h3 class="sub-heading">
+              <span class="t-vi">CHIẾN LƯỢC PART I: GIẢI THÍCH &amp; VẬN DỤNG (Q1–Q3)</span>
+              <span class="t-en">STRATEGY FOR PART I: EXPLAIN &amp; APPLY (Q1–Q3)</span>
+            </h3>
+            <ul class="clean-list">
+              <li>
+                <span class="b-vi"><strong>Câu (a) — Recall &amp; Explain:</strong> Nêu trực tiếp định nghĩa học thuật, chức năng hoặc tiêu chí; tránh lan man ngoài đề.</span>
+                <span class="b-en"><strong>Part (a) — Recall &amp; Explain:</strong> State the definition, function, or criteria directly without filler.</span>
+              </li>
+              <li>
+                <span class="b-vi"><strong>Câu (b) — Apply &amp; Compare:</strong> Dùng một ví dụ thực tiễn cụ thể (như an toàn cổng trường, xếp hàng hành chính, trợ cấp học phí) và chỉ rõ từng khái niệm lý thuyết giải thích điều gì trong ví dụ đó. Riêng <strong>Q3(b)</strong> phải lý giải vì sao bằng chứng, phép so sánh (efficiency vs. equity) hoặc điều kiện địa phương lại quyết định lựa chọn.</span>
+                <span class="b-en"><strong>Part (b) — Apply &amp; Compare:</strong> Ground in one concrete example and show what each concept explains. For <strong>Q3(b)</strong>, explicitly justify why evidence, trade-off comparisons (efficiency vs. equity), or local conditions matter to the government's decision.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="card card--ink-edge">
+            <h3 class="sub-heading">
+              <span class="t-vi">CHIẾN LƯỢC PART II: CASE STUDY CHƯƠNG 4 (Q4 — 30 ĐIỂM)</span>
+              <span class="t-en">STRATEGY FOR PART II: CASE STUDY (Q4 — 30 PTS)</span>
+            </h3>
+            <ul class="clean-list">
+              <li>
+                <span class="b-vi"><strong>Phân tích bối cảnh &amp; chủ thể:</strong> Xác định cấp chính quyền ban hành/thực thi (Quốc hội, Chính phủ, HĐND/UBND tỉnh) và các nhóm chủ thể liên quan.</span>
+                <span class="b-en"><strong>Context &amp; Actors:</strong> Identify the issuing/implementing authority and relevant policy actors.</span>
+              </li>
+              <li>
+                <span class="b-vi"><strong>Giải pháp &amp; Đánh giá:</strong> Đề xuất công cụ chính sách phù hợp (ví dụ: Quản lý trực tiếp vs. Quy định), gắn liền điều kiện địa phương và mục tiêu Cải cách hành chính 2021–2030.</span>
+                <span class="b-en"><strong>Solutions &amp; Appraisal:</strong> Recommend suitable policy instruments tied to local conditions, feasibility, and equity outcomes.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 1: CHAPTER 1 - OVERVIEW OF PUBLIC POLICY                    -->
+    <!-- =================================================================== -->
+    <section id="sec-ch1" class="retro-browser reveal">
+      <div class="browser-bar">
+        <div class="browser-controls" aria-hidden="true">
+          <span class="win-dot win-dot--coral"></span>
+          <span class="win-dot win-dot--paper"></span>
+          <span class="win-dot win-dot--ink"></span>
+        </div>
+        <div class="browser-address">pec3027e://chapter-01/overview-of-public-policy</div>
+        <span class="browser-badge">Q1 · 20 PTS</span>
+      </div>
+
+      <div class="browser-body">
+        <div class="card-header-row">
+          <div>
+            <p class="kicker"><span class="t-vi">CHƯƠNG 1 · NỀN TẢNG LÝ THUYẾT</span><span class="t-en">CHAPTER 1 · FOUNDATIONS</span></p>
+            <h2 class="section-heading">
+              <span class="t-vi">1. TỔNG QUAN VỀ CHÍNH SÁCH CÔNG</span>
+              <span class="t-en">1. OVERVIEW OF PUBLIC POLICY</span>
+              <svg width="26" height="26" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle cx="13" cy="13" r="10" stroke="var(--coral)" stroke-width="2" stroke-dasharray="4 3"/>
+                <path d="M13 7V19M7 13H19" stroke="var(--ink-black)" stroke-width="1.5"/>
+              </svg>
+            </h2>
+          </div>
+          <label class="topic-check" id="chk-wrap-1">
+            <input type="checkbox" id="chk-1" onchange="toggleTopic('chk-1')">
+            <span class="t-vi">XONG CHƯƠNG 1</span>
+            <span class="t-en">CH.1 DONE</span>
+          </label>
+        </div>
+
+        <!-- 1.1 Definitions & 3 Conditions -->
+        <div class="grid-2">
+          <div class="card">
+            <span class="tag tag--ink"><span class="t-vi">CHÍNH SÁCH (POLICY)</span><span class="t-en">WHAT IS POLICY?</span></span>
+            <ul class="clean-list">
+              <li>
+                <span class="b-vi"><strong>Phản ứng trước vấn đề:</strong> Chính sách được tạo ra để đáp ứng một vấn đề đòi hỏi sự chú ý và xử lý.</span>
+                <span class="b-en">Policy is made in response to some sort of problem that requires attention.</span>
+              </li>
+              <li>
+                <span class="b-vi"><strong>Diễn giải &amp; thực thi đa chủ thể:</strong> Được diễn giải và thực thi bởi cả chủ thể công và tư với nhận thức và động cơ khác nhau về vấn đề và giải pháp.</span>
+                <span class="b-en">Policy is interpreted and implemented by public and private actors who have different interpretations of problems, solutions, and their own motivations.</span>
+              </li>
+              <li>
+                <span class="b-vi"><strong>Thẩm quyền tối hậu của chính phủ:</strong> Chính sách rốt cuộc do chính phủ ban hành, dù ý tưởng đến từ bên ngoài hay từ sự tương tác giữa chủ thể nhà nước và phi nhà nước.</span>
+                <span class="b-en">Policy is ultimately made by government, even if ideas come from outside government or through interaction of government and non-government actors.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="card card--coral-edge">
+            <span class="tag tag--coral"><span class="t-vi">CHÍNH SÁCH CÔNG (PUBLIC POLICY)</span><span class="t-en">PUBLIC POLICY DEFINITIONS</span></span>
+            <ul class="clean-list">
+              <li>
+                <span class="b-vi"><strong>Thomas Dye:</strong> “Bất cứ điều gì chính phủ lựa chọn làm hoặc không làm” (<em>Whatever governments choose to do or not to do</em>).</span>
+                <span class="b-en"><strong>Thomas Dye:</strong> “Whatever governments choose to do or not to do.”</span>
+              </li>
+              <li>
+                <span class="b-vi"><strong>Clarke E. Cochran et al.:</strong> Kết quả của cuộc đấu tranh/cạnh tranh trong chính phủ về việc ai nhận được cái gì (<em>who gets what</em>).</span>
+                <span class="b-en"><strong>Clarke E. Cochran et al.:</strong> The outcome of the struggle in government over who gets what.</span>
+              </li>
+              <li>
+                <span class="b-vi"><strong>B. Guy Peters:</strong> Tổng hòa các hoạt động của chính phủ, trực tiếp hay thông qua các cơ quan đại diện, có ảnh hưởng đến đời sống công dân.</span>
+                <span class="b-en"><strong>B. Guy Peters:</strong> The sum of government activities, whether acting directly or through agents, as it has an influence on the life of citizens.</span>
+              </li>
+            </ul>
+            <div class="card card--paper" style="margin-top: var(--space-xs);">
+              <div class="kicker"><span class="t-vi">3 ĐIỀU KIỆN CHÍNH PHỦ BAN HÀNH CHÍNH SÁCH</span><span class="t-en">3 CONDITIONS FOR GOVERNMENT POLICY ACTION</span></div>
+              <ol class="clean-list" style="font-size: 0.9rem;">
+                <li><span class="b-vi">Tồn tại <strong>vấn đề công cộng</strong> được xã hội nhận thức rộng rãi là không thể chấp nhận (Kraft &amp; Furlong).</span><span class="b-en">A public condition widely perceived as unacceptable requiring intervention.</span></li>
+                <li><span class="b-vi">Khu vực tư nhân hoặc cá nhân <strong>không thể hoặc không sẵn sàng</strong> tự giải quyết hiệu quả/công bằng (thất bại thị trường).</span><span class="b-en">Private actors cannot or will not resolve it effectively or equitably alone.</span></li>
+                <li><span class="b-vi">Cần <strong>thẩm quyền hợp pháp, khuôn khổ cưỡng chế hoặc nguồn lực công</strong> của chính phủ để điều chỉnh hành vi và phân bổ lợi ích.</span><span class="b-en">Formal government authority, legal backing, and public resources are needed to act.</span></li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1.2 Public vs Private Policy & Policy vs Law -->
+        <div class="grid-2">
+          <div>
+            <h3 class="sub-heading">
+              <span class="t-vi">PHÂN BIỆT CHÍNH SÁCH CÔNG VS. CHÍNH SÁCH TƯ</span>
+              <span class="t-en">PUBLIC POLICY VS. PRIVATE POLICY</span>
+            </h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th><span class="t-vi">Tiêu chí</span><span class="t-en">Dimension</span></th>
+                    <th><span class="t-vi">Chính sách công</span><span class="t-en">Public Policy</span></th>
+                    <th><span class="t-vi">Chính sách tư</span><span class="t-en">Private Policy</span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong><span class="t-vi">Chủ thể ban hành</span><span class="t-en">Issuer</span></strong></td>
+                    <td><span class="b-vi">Chính phủ / cơ quan nhà nước có thẩm quyền.</span><span class="b-en">Government / authorized public bodies.</span></td>
+                    <td><span class="b-vi">Doanh nghiệp, tổ chức tư nhân, hiệp hội nội bộ.</span><span class="b-en">Private firms, NGOs, internal organizations.</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong><span class="t-vi">Mục đích &amp; Mục tiêu</span><span class="t-en">Purpose &amp; Objectives</span></strong></td>
+                    <td><span class="b-vi">Giải quyết vấn đề công, phục vụ lợi ích chung và phúc lợi xã hội.</span><span class="b-en">Solve public problems, serve general public interest &amp; welfare.</span></td>
+                    <td><span class="b-vi">Lợi nhuận, hiệu quả kinh doanh, mục tiêu nội bộ của tổ chức.</span><span class="b-en">Profit, organizational efficiency, or private member goals.</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong><span class="t-vi">Phạm vi áp dụng</span><span class="t-en">Scope of Application</span></strong></td>
+                    <td><span class="b-vi">Rộng khắp toàn xã hội / vùng lãnh thổ; mang tính bắt buộc chung.</span><span class="b-en">Society-wide or jurisdiction-wide; universally binding.</span></td>
+                    <td><span class="b-vi">Giới hạn trong nội bộ doanh nghiệp, nhân viên hoặc khách hàng tự nguyện.</span><span class="b-en">Restricted to firm employees, members, or voluntary clients.</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="sub-heading">
+              <span class="t-vi">PHÂN BIỆT CHÍNH SÁCH VS. PHÁP LUẬT</span>
+              <span class="t-en">PUBLIC POLICY VS. LAW</span>
+            </h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th><span class="t-vi">Tiêu chí</span><span class="t-en">Dimension</span></th>
+                    <th><span class="t-vi">Chính sách công</span><span class="t-en">Public Policy</span></th>
+                    <th><span class="t-vi">Pháp luật (Law)</span><span class="t-en">Law</span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong><span class="t-vi">Nội dung</span><span class="t-en">Content</span></strong></td>
+                    <td><span class="b-vi">Phác thảo điều chính phủ dự định làm và mục tiêu đạt được cho toàn xã hội.</span><span class="b-en">Outlines what a government is going to do and achieve for society.</span></td>
+                    <td><span class="b-vi">Tập hợp chuẩn mực, nguyên tắc, thủ tục bắt buộc mọi người phải tuân theo.</span><span class="b-en">Set standards, principles, and procedures that must be followed.</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong><span class="t-vi">Tính chất</span><span class="t-en">Feature</span></strong></td>
+                    <td><span class="b-vi">Tài liệu định hướng, chưa tự thân là luật; nhưng có thể dẫn tới ban hành luật mới.</span><span class="b-en">Guiding documents, not law itself, though policies can lead to new laws.</span></td>
+                    <td><span class="b-vi">Có hiệu lực pháp lý ràng buộc và chế tài cưỡng chế trực tiếp.</span><span class="b-en">Legally enforceable rules through which policies are complied with.</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong><span class="t-vi">Biện pháp thực thi</span><span class="t-en">Measures to Implement</span></strong></td>
+                    <td><span class="b-vi">Đa dạng: pháp luật, chi tiêu, giáo dục/tuyên truyền, cơ chế thị trường, quản lý trực tiếp.</span><span class="b-en">Multi-tool: law, taxation/spending, persuasion, market mechanisms.</span></td>
+                    <td><span class="b-vi">Chế tài hành chính, dân sự, hình sự thông qua tòa án và cơ quan hành pháp.</span><span class="b-en">Sanctions, fines, prosecution enforced by police, agencies, courts.</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong><span class="t-vi">Tính linh hoạt</span><span class="t-en">Flexibility</span></strong></td>
+                    <td><span class="b-vi">Linh hoạt cao, dễ điều chỉnh nhanh qua thông tư, kế hoạch, chương trình hành động.</span><span class="b-en">Higher flexibility; easier to adjust via programs and executive guidance.</span></td>
+                    <td><span class="b-vi">Ổn định cao hơn, sửa đổi đòi hỏi quy trình lập pháp chặt chẽ.</span><span class="b-en">More rigid; amendment requires formal legislative enactment.</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p style="font-size: 0.88rem; margin: var(--space-xs) 0 0 0;">
+              <span class="b-vi"><strong>Tương đồng &amp; Quan hệ:</strong> Đều do cơ quan công quyền ban hành nhằm điều chỉnh xã hội. Pháp luật là một phương thức cốt lõi để chính phủ thể chế hóa và thực thi chính sách.</span>
+              <span class="b-en"><strong>Similarity &amp; Relationship:</strong> Both serve public governance; law is a primary method governments use to enforce and implement public policies.</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- 1.3 Core Elements: Policy Goals, Solutions/Instruments & 5 Components + Dunn 2016 -->
+        <div class="card card--paper">
+          <div class="card-header-row">
+            <h3 class="sub-heading" style="margin:0;">
+              <span class="t-vi">HAI THÀNH TỐ CỐT LÕI (Q1a) &amp; 5 THÀNH PHẦN CHÍNH SÁCH CÔNG</span>
+              <span class="t-en">TWO CORE ELEMENTS (Q1a) &amp; 5 POLICY COMPONENTS</span>
+            </h3>
+            <span class="tag tag--coral">Dunn (2016) · Revision Q1a</span>
+          </div>
+
+          <div class="grid-2">
+            <div class="card card--coral-edge">
+              <div class="kicker"><span class="t-vi">1. MỤC TIÊU CHÍNH SÁCH (POLICY GOAL)</span><span class="t-en">1. POLICY GOAL</span></div>
+              <p style="margin:0;">
+                <span class="b-vi">Là <strong>trạng thái cần cải thiện hoặc kết quả mong muốn đạt được</strong> khi chính phủ ban hành và thực thi chính sách (ví dụ: làm cho khu vực cổng trường an toàn hơn, giảm thời gian chờ giải quyết thủ tục).</span>
+                <span class="b-en">States <strong>what should improve or the desired end-state</strong> to be achieved through government action (e.g., making school crossings safer).</span>
+              </p>
+            </div>
+            <div class="card card--ink-edge">
+              <div class="kicker"><span class="t-vi">2. GIẢI PHÁP / CÔNG CỤ (POLICY INSTRUMENT)</span><span class="t-en">2. POLICY SOLUTION / INSTRUMENT</span></div>
+              <p style="margin:0;">
+                <span class="b-vi">Là <strong>phương tiện, kỹ thuật hoặc cơ chế</strong> mà chính phủ sử dụng để can thiệp vào vấn đề và đạt mục tiêu đề ra (ví dụ: đặt biển giới hạn tốc độ [Regulation] hoặc bố trí nhân viên gác đường [Direct service]).</span>
+                <span class="b-en">The <strong>means, mechanism, or tool</strong> government uses to intervene and achieve the policy goal (e.g., lower speed limit vs. crossing guard).</span>
+              </p>
+            </div>
+          </div>
+
+          <div class="grid-3" style="margin-top: var(--space-sm);">
+            <div class="card">
+              <span class="tag">01 · Policy Problem</span>
+              <p style="margin:0; font-size:0.9rem;">
+                <span class="b-vi"><strong>4 đặc điểm theo Dunn (2016):</strong> (1) <em>Interdependence</em> (phụ thuộc lẫn nhau); (2) <em>Subjectivity</em> (tính chủ quan trong nhận thức); (3) <em>Artificiality</em> (tính nhân tạo do con người định nghĩa); (4) <em>Dynamics</em> (biến động liên tục).</span>
+                <span class="b-en"><strong>Dunn (2016) 4 traits:</strong> Interdependence, Subjectivity, Artificiality, and Dynamics.</span>
+              </p>
+            </div>
+            <div class="card">
+              <span class="tag">02–03 · Goals &amp; Solutions</span>
+              <p style="margin:0; font-size:0.9rem;">
+                <span class="b-vi"><strong>Goals</strong> xác định đích đến; <strong>Solutions/Instruments</strong> cụ thể hóa phương án và công cụ can thiệp để thay đổi hành vi nhóm mục tiêu.</span>
+                <span class="b-en"><strong>Goals</strong> define ends; <strong>Solutions</strong> operationalize instruments to alter target group behavior.</span>
+              </p>
+            </div>
+            <div class="card">
+              <span class="tag">04–05 · Outputs vs. Outcomes</span>
+              <p style="margin:0; font-size:0.9rem;">
+                <span class="b-vi"><strong>Outputs</strong>: hành động chính thức của nhà nước (luật, ngân sách). <strong>Outcomes</strong>: tác động thực tế lên xã hội (<em>Kraft &amp; Furlong; Dye</em>).</span>
+                <span class="b-en"><strong>Outputs</strong>: formal government actions. <strong>Outcomes</strong>: actual societal effects produced.</span>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1.4 5 Policy Types & 5 Policy Instruments -->
+        <div>
+          <h3 class="sub-heading">
+            <span class="t-vi">5 LOẠI CHÍNH SÁCH CÔNG &amp; 5 CÔNG CỤ CHÍNH SÁCH</span>
+            <span class="t-en">5 TYPES OF PUBLIC POLICY &amp; 5 POLICY INSTRUMENTS</span>
+          </h3>
+          <div class="tab-strip" style="margin-bottom: var(--space-md);">
+            <button type="button" class="btn is-active" id="ch1-tab-types" onclick="switchCh1Matrix('types')">
+              <span class="t-vi">5 Loại Chính sách (Mục tiêu tổng quát)</span>
+              <span class="t-en">5 Policy Types</span>
+            </button>
+            <button type="button" class="btn" id="ch1-tab-inst" onclick="switchCh1Matrix('inst')">
+              <span class="t-vi">5 Công cụ Chính sách (+ Schneider &amp; Ingram)</span>
+              <span class="t-en">5 Policy Instruments</span>
+            </button>
+            <button type="button" class="btn" id="ch1-tab-func" onclick="switchCh1Matrix('func')">
+              <span class="t-vi">Phân loại theo Lĩnh vực (1.4.1)</span>
+              <span class="t-en">Functional Areas</span>
+            </button>
+          </div>
+
+          <div id="ch1-panel-types" class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th><span class="t-vi">Loại chính sách</span><span class="t-en">Policy Type</span></th>
+                  <th><span class="t-vi">Mục đích chính</span><span class="t-en">Main Purpose</span></th>
+                  <th><span class="t-vi">Ví dụ minh họa</span><span class="t-en">Illustration</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Regulatory</strong> (<span class="t-vi">Điều tiết</span><span class="t-en">Regulatory</span>)</td>
+                  <td><span class="b-vi">Đặt ra yêu cầu bắt buộc hoặc giới hạn hành vi của cá nhân, tổ chức.</span><span class="b-en">Set requirements or limits on conduct.</span></td>
+                  <td><span class="b-vi">Quy chuẩn an toàn thực phẩm, giới hạn tốc độ cổng trường.</span><span class="b-en">Basic safety standard for services; speed limits.</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Distributive</strong> (<span class="t-vi">Phân phối</span><span class="t-en">Distributive</span>)</td>
+                  <td><span class="b-vi">Phân bổ lợi ích từ ngân sách chung cho một nhóm hoặc khu vực cụ thể.</span><span class="b-en">Direct broadly financed benefits to selected users or areas.</span></td>
+                  <td><span class="b-vi">Xây thư viện cộng đồng tại địa bàn khó khăn, trợ giá nông nghiệp.</span><span class="b-en">Fund a community facility in an underserved area.</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Redistributive</strong> (<span class="t-vi">Tái phân phối</span><span class="t-en">Redistributive</span>)</td>
+                  <td><span class="b-vi">Dịch chuyển nguồn lực, thu nhập giữa các nhóm dân cư (từ giàu sang nghèo).</span><span class="b-en">Shift resources between groups.</span></td>
+                  <td><span class="b-vi">Thuế thu nhập lũy tiến để tài trợ trợ cấp hộ nghèo, TANF/Medicaid.</span><span class="b-en">Use taxes on higher incomes to fund low-income support.</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Extractive</strong> (<span class="t-vi">Khai thác/Huy động</span><span class="t-en">Extractive</span>)</td>
+                  <td><span class="b-vi">Huy động nguồn lực tài chính hoặc vật chất cho nhà nước.</span><span class="b-en">Raise resources for the state.</span></td>
+                  <td><span class="b-vi">Thu thuế thu nhập, thuế giá trị gia tăng (VAT), lệ phí.</span><span class="b-en">Collect a tax or statutory fee.</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Symbolic</strong> (<span class="t-vi">Biểu tượng</span><span class="t-en">Symbolic</span>)</td>
+                  <td><span class="b-vi">Ghi nhận công khai hoặc truyền tải giá trị đạo đức, tinh thần quốc gia.</span><span class="b-en">Publicly recognize or signal a value.</span></td>
+                  <td><span class="b-vi">Trao tặng huân chương, danh hiệu phục vụ công chúng.</span><span class="b-en">Award a public service honor.</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div id="ch1-panel-inst" class="grid-2" style="display:none;">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th><span class="t-vi">Công cụ</span><span class="t-en">Instrument</span></th>
+                    <th><span class="t-vi">Cơ chế vận hành &amp; Ví dụ</span><span class="t-en">Mechanism &amp; Examples</span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>1. Regulation</strong><br><span class="t-vi">(Quy định)</span></td>
+                    <td><span class="b-vi">Đặt quy tắc ràng buộc kèm chế tài (phạt tiền/tù) nếu vi phạm. Vd: Luật, quy định hành chính của bộ máy.</span><span class="b-en">Binding rules backed by sanctions. Ex: statutes, agency regulations.</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>2. Government Management</strong><br><span class="t-vi">(Quản lý trực tiếp)</span></td>
+                    <td><span class="b-vi">Nhà nước trực tiếp tổ chức/cung ứng dịch vụ công hoặc ký hợp đồng thuê tư nhân cung ứng. Vd: Thư viện công, trường công, quốc phòng, cảnh sát.</span><span class="b-en">Direct public delivery or contracting out. Ex: public libraries, parks, defense.</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>3. Education &amp; Information</strong><br><span class="t-vi">(Giáo dục &amp; Thuyết phục)</span></td>
+                    <td><span class="b-vi">Cung cấp thông tin, nâng cao nhận thức và thuyết phục thay đổi hành vi tự nguyện. Vd: Chiến dịch an toàn giao thông, phòng chống tham nhũng.</span><span class="b-en">Provide guidance and persuasion for voluntary behavioral change.</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>4. Taxing &amp; Spending</strong><br><span class="t-vi">(Thuế &amp; Chi tiêu)</span></td>
+                    <td><span class="b-vi">Huy động ngân sách, trợ cấp hoặc ưu đãi thuế để định hướng kinh tế-xã hội. Vd: Học bổng, thuế tiêu thụ đặc biệt.</span><span class="b-en">Raise funds, finance services, or alter incentives via taxes/subsidies.</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>5. Market Mechanisms</strong><br><span class="t-vi">(Cơ chế thị trường)</span></td>
+                    <td><span class="b-vi">Dùng tín hiệu giá cả thay cho mệnh lệnh hành chính. Vd: Phí đỗ xe giờ cao điểm tăng cao, hạn ngạch phát thải (cap-and-trade).</span><span class="b-en">Price signals &amp; incentives, e.g., peak parking fees, cap-and-trade.</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="card card--coral-edge">
+              <div class="kicker">SCHNEIDER &amp; INGRAM (1997) · 5 BEHAVIORAL TOOLS</div>
+              <ul class="clean-list" style="font-size: 0.9rem;">
+                <li><span class="b-vi"><strong>Authority tools:</strong> Dựa vào tính chính danh của nhà nước để yêu cầu tuân thủ (nhất là khi khủng hoảng).</span><span class="b-en">Rely on government legitimacy to mandate compliance.</span></li>
+                <li><span class="b-vi"><strong>Inducements &amp; Sanctions:</strong> Tác động vào lợi ích cá nhân bằng phần thưởng hoặc hình phạt.</span><span class="b-en">Appeal to self-interest via rewards or penalties.</span></li>
+                <li><span class="b-vi"><strong>Capacity-building tools:</strong> Đào tạo, cung cấp thông tin, hỗ trợ kỹ thuật.</span><span class="b-en">Training, education, information, technical assistance.</span></li>
+                <li><span class="b-vi"><strong>Hortatory tools:</strong> Diễn văn, tuyên bố khơi gợi giá trị chung của cộng đồng.</span><span class="b-en">Speeches/proclamations appealing to shared values.</span></li>
+                <li><span class="b-vi"><strong>Learning tools:</strong> Thúc đẩy tham gia qua hội đồng tư vấn công dân và hợp tác.</span><span class="b-en">Citizen advisory boards and collaborative processes.</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div id="ch1-panel-func" class="card" style="display:none;">
+            <p style="margin:0;">
+              <span class="b-vi"><strong>Phân loại theo lĩnh vực chức năng (Chapter 1.4.1):</strong> Giáo dục (<em>Education</em>), Y tế (<em>Health</em>), Giao thông (<em>Transportation</em>), Thương mại (<em>Trade</em>), An toàn công cộng &amp; Quốc phòng (<em>Public safety, defense</em>), Môi trường (<em>Environment</em>)…<br><strong>Ví dụ Giáo dục:</strong> Gồm các nguyên tắc, giải pháp của chính phủ trong lĩnh vực giáo dục cùng hệ thống luật và quy tắc điều chỉnh hoạt động của hệ thống giáo dục.<br><strong>Ví dụ Việt Nam (Chính sách phòng chống tham nhũng):</strong> Kết hợp 3 nhóm công cụ: Biện pháp hành chính, Biện pháp kinh tế, và Tuyên truyền – giáo dục.</span>
+              <span class="b-en"><strong>Functional Classification (Ch. 1.4.1):</strong> Education, Health, Transportation, Trade, Public safety, Defense, Environment. <strong>Example — Education Policy:</strong> Government principles, solutions, laws, and rules governing educational institutions. <strong>Vietnam Anti-Corruption Policy:</strong> Administrative, Economic, and Propaganda/Education instruments.</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- 1.5 Interactive 7-Stage Policy Cycle -->
+        <div class="card card--paper">
+          <div class="card-header-row">
+            <h3 class="sub-heading" style="margin:0;">
+              <span class="t-vi">CHU TRÌNH CHÍNH SÁCH CÔNG 7 BƯỚC TUẦN TỰ (CHỌN TỪNG BƯỚC)</span>
+              <span class="t-en">7-STAGE PUBLIC POLICY CYCLE (CLICK TO INSPECT)</span>
+            </h3>
+            <span class="tag tag--coral">INTERACTIVE CYCLE</span>
+          </div>
+
+          <div class="tab-strip" id="cycle-buttons">
+            <button type="button" class="step-stage-btn is-active" onclick="selectCycleStage(1)"><span class="step-num">1</span> <span class="t-vi">Nhận diện vấn đề</span><span class="t-en">Problem ID</span></button>
+            <button type="button" class="step-stage-btn" onclick="selectCycleStage(2)"><span class="step-num">2</span> <span class="t-vi">Hoạch định chương trình</span><span class="t-en">Agenda Setting</span></button>
+            <button type="button" class="step-stage-btn" onclick="selectCycleStage(3)"><span class="step-num">3</span> <span class="t-vi">Hoạch định giải pháp</span><span class="t-en">Formulation</span></button>
+            <button type="button" class="step-stage-btn" onclick="selectCycleStage(4)"><span class="step-num">4</span> <span class="t-vi">Hợp pháp hóa</span><span class="t-en">Legitimation</span></button>
+            <button type="button" class="step-stage-btn" onclick="selectCycleStage(5)"><span class="step-num">5</span> <span class="t-vi">Thực thi chính sách</span><span class="t-en">Implementation</span></button>
+            <button type="button" class="step-stage-btn" onclick="selectCycleStage(6)"><span class="step-num">6</span> <span class="t-vi">Đánh giá chính sách</span><span class="t-en">Evaluation</span></button>
+            <button type="button" class="step-stage-btn" onclick="selectCycleStage(7)"><span class="step-num">7</span> <span class="t-vi">Thay đổi chính sách</span><span class="t-en">Policy Change</span></button>
+          </div>
+
+          <div id="cycle-detail" class="card card--coral-edge" style="margin-top: var(--space-sm);"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 2: CHAPTER 2 - ORGANISATION & OPERATION OF GOVERNMENT       -->
+    <!-- =================================================================== -->
+    <section id="sec-ch2" class="retro-browser retro-browser--ink reveal">
+      <div class="browser-bar">
+        <div class="browser-controls" aria-hidden="true">
+          <span class="win-dot win-dot--ink"></span>
+          <span class="win-dot win-dot--paper"></span>
+          <span class="win-dot win-dot--coral"></span>
+        </div>
+        <div class="browser-address">pec3027e://chapter-02/organisation-of-government</div>
+        <span class="browser-badge">Q2 · 25 PTS</span>
+      </div>
+
+      <div class="browser-body">
+        <div class="card-header-row">
+          <div>
+            <p class="kicker"><span class="t-vi">CHƯƠNG 2 · CẤU TRÚC &amp; VẬN HÀNH NHÀ NƯỚC</span><span class="t-en">CHAPTER 2 · GOVERNMENT ORGANISATION</span></p>
+            <h2 class="section-heading">
+              <span class="t-vi">2. TỔ CHỨC VÀ HOẠT ĐỘNG CỦA CHÍNH PHỦ</span>
+              <span class="t-en">2. ORGANISATION AND OPERATION OF GOVERNMENT</span>
+            </h2>
+          </div>
+          <label class="topic-check" id="chk-wrap-2">
+            <input type="checkbox" id="chk-2" onchange="toggleTopic('chk-2')">
+            <span class="t-vi">XONG CHƯƠNG 2</span>
+            <span class="t-en">CH.2 DONE</span>
+          </label>
+        </div>
+
+        <!-- 2.1 Concept, Roles, Public Services & Forms of Government -->
+        <div class="grid-2">
+          <div class="card card--coral-edge">
+            <h3 class="sub-heading"><span class="t-vi">KHÁI NIỆM, VAI TRÒ &amp; DỊCH VỤ CÔNG (Q2a)</span><span class="t-en">GOVERNMENT, ROLES &amp; PUBLIC SERVICES (Q2a)</span></h3>
+            <ul class="clean-list">
+              <li>
+                <span class="b-vi"><strong>Chính phủ (Government):</strong> Hệ thống các thiết chế và chủ thể được trao quyền lực hợp pháp để ban hành quyết định ràng buộc, quản lý xã hội và điều hành lãnh thổ.</span>
+                <span class="b-en"><strong>Government:</strong> The formal institutions and officials vested with legitimate authority to make binding rules and govern society.</span>
+              </li>
+              <li>
+                <span class="b-vi"><strong>Duy trì trật tự công cộng (Maintain Public Order):</strong> Thiết lập luật pháp, an ninh, bảo vệ quyền công dân và xử lý vi phạm (cảnh sát, tòa án, quy chuẩn an toàn).</span>
+                <span class="b-en"><strong>Maintain Public Order:</strong> Enforce laws, ensure safety, protect rights, and resolve disputes via police, courts, and regulations.</span>
+              </li>
+              <li>
+                <span class="b-vi"><strong>Cung cấp dịch vụ công (Provide Public Services):</strong> Trực tiếp tổ chức hoặc ủy thác cung ứng các dịch vụ thiết yếu phục vụ cộng đồng mà thị trường tư nhân cung ứng thiếu hoặc bất bình đẳng (giáo dục công, y tế công, thư viện, hạ tầng).</span>
+                <span class="b-en"><strong>Provide Public Services:</strong> Deliver or organize essential collective services (public education, libraries, sanitation, infrastructure) equitably.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3 class="sub-heading"><span class="t-vi">CÁC HÌNH THỨC CHÍNH PHỦ (FORMS)</span><span class="t-en">FORMS OF GOVERNMENT</span></h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th><span class="t-vi">Hình thức</span><span class="t-en">Form</span></th>
+                    <th><span class="t-vi">Đặc điểm &amp; Ví dụ</span><span class="t-en">Features &amp; Examples</span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Direct Democracy</strong><br>(<span class="t-vi">Dân chủ trực tiếp</span>)</td>
+                    <td><span class="b-vi">Công dân trực tiếp biểu quyết thông qua luật và chính sách không qua đại biểu trung gian. Vd: Athens cổ đại, trưng cầu dân ý Thụy Sĩ.</span><span class="b-en">Citizens vote directly on laws/policies without representatives. Ex: Ancient Athens, Swiss referendums.</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Representative Democracy</strong><br>(<span class="t-vi">Dân chủ đại diện</span>)</td>
+                    <td><span class="b-vi">Công dân bầu ra đại biểu thay mặt mình lập pháp và giám sát chính phủ; quyền lực bị giới hạn bởi hiến pháp và bầu cử định kỳ. Vd: Mỹ, Úc, Đức.</span><span class="b-en">Citizens elect representatives to govern on their behalf under constitutional limits. Ex: USA, Australia, Germany.</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Monarchy</strong><br>(<span class="t-vi">Quân chủ</span>)</td>
+                    <td><span class="b-vi">Nguyên thủ quốc gia là Vua/Nữ hoàng nắm vị trí theo thế tập (cha truyền con nối). Gồm <em>Quân chủ tuyệt đối</em> (Ả Rập Xê Út) và <em>Quân chủ lập hiến</em> (Anh, Nhật Bản).</span><span class="b-en">Hereditary monarch as head of state: <em>Absolute</em> (Saudi Arabia) vs. <em>Constitutional</em> (UK, Japan).</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2.2 Separation of Powers & Checks and Balances -->
+        <div class="card card--paper">
+          <div class="card-header-row">
+            <h3 class="sub-heading" style="margin:0;">
+              <span class="t-vi">TAM QUYỀN PHÂN LẬP &amp; CƠ CHẾ KIỂM SOÁT — ĐỐI TRỌNG</span>
+              <span class="t-en">SEPARATION OF POWERS &amp; CHECKS AND BALANCES</span>
+            </h3>
+            <span class="tag tag--ink">Kraft &amp; Furlong</span>
+          </div>
+          <p style="margin:0; font-size:0.92rem;">
+            <span class="b-vi">Thiết kế nhằm ngăn ngừa sự tập trung quyền lực gây lạm quyền (<em>prevent tyranny</em>) và bảo vệ tự do công dân; đồng thời tạo ra sự phân mảnh quyền lực khiến lập pháp và hành pháp phải hợp tác (hoặc dễ rơi vào bế tắc — <em>policy gridlock</em>).</span>
+            <span class="b-en">Designed to prevent tyranny and protect liberty by dividing authority; however, fragmentation requires cross-branch cooperation and can produce policy gridlock.</span>
+          </p>
+          <div class="grid-3">
+            <div class="card">
+              <span class="tag tag--coral">1. LEGISLATIVE (LẬP PHÁP)</span>
+              <p style="margin:0; font-size:0.9rem;">
+                <span class="b-vi"><strong>Chức năng:</strong> Xây dựng và ban hành luật (Quốc hội / Congress / Parliament), phê duyệt ngân sách.<br><strong>Kiểm soát:</strong> Vượt quyền phủ quyết (2/3), phê chuẩn bổ nhiệm, luận tội (impeachment).</span>
+                <span class="b-en"><strong>Role:</strong> Creates laws &amp; budgets. <strong>Checks:</strong> Override vetoes, confirm appointments, impeachment.</span>
+              </p>
+            </div>
+            <div class="card">
+              <span class="tag tag--coral">2. EXECUTIVE (HÀNH PHÁP)</span>
+              <p style="margin:0; font-size:0.9rem;">
+                <span class="b-vi"><strong>Chức năng:</strong> Thực thi và thi hành pháp luật (Tổng thống/Thủ tướng, các bộ, cơ quan hành chính).<br><strong>Kiểm soát:</strong> Phủ quyết dự luật (veto), bổ nhiệm thẩm phán.</span>
+                <span class="b-en"><strong>Role:</strong> Enforces laws (President/PM, cabinet, agencies). <strong>Checks:</strong> Veto bills, appoint judges.</span>
+              </p>
+            </div>
+            <div class="card">
+              <span class="tag tag--coral">3. JUDICIAL (TƯ PHÁP)</span>
+              <p style="margin:0; font-size:0.9rem;">
+                <span class="b-vi"><strong>Chức năng:</strong> Giải thích pháp luật, xét xử tranh chấp (Tòa án tối cao &amp; các cấp).<br><strong>Kiểm soát:</strong> Giám sát tư pháp (<em>Judicial review</em>) — tuyên luật hoặc hành vi hành pháp vi hiến.</span>
+                <span class="b-en"><strong>Role:</strong> Interprets laws (Courts). <strong>Checks:</strong> Judicial review to strike down unconstitutional laws/acts.</span>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2.3 3 Government Structures ("Chairs" Metaphor) & 3-tier vs 4-tier -->
+        <div class="grid-asym">
+          <div class="card">
+            <h3 class="sub-heading"><span class="t-vi">3 CẤU TRÚC CHÍNH PHỦ (MÔ HÌNH “NHỮNG CHIẾC GHẾ”)</span><span class="t-en">3 STRUCTURES: UNITARY, FEDERAL &amp; CONFEDERAL</span></h3>
+            <div class="tab-strip">
+              <button type="button" class="btn is-active" id="struct-btn-unitary" onclick="selectStructure('unitary')">Unitary (“One Big Chair”)</button>
+              <button type="button" class="btn" id="struct-btn-federal" onclick="selectStructure('federal')">Federal (“Set of Chairs”)</button>
+              <button type="button" class="btn" id="struct-btn-confederal" onclick="selectStructure('confederal')">Confederal (“Many Chairs”)</button>
+            </div>
+            <div id="struct-detail" class="card card--coral-edge" style="margin-top: var(--space-sm);"></div>
+          </div>
+
+          <div class="card">
+            <h3 class="sub-heading"><span class="t-vi">CÁC CẤP CHÍNH QUYỀN (3 CẤP VS. 4 CẤP)</span><span class="t-en">LEVELS OF GOVERNMENT (3-TIER VS. 4-TIER)</span></h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th><span class="t-vi">Mô hình 3 cấp (Mỹ)</span><span class="t-en">3-Tier (US)</span></th>
+                    <th><span class="t-vi">Mô hình 4 cấp (VN)</span><span class="t-en">4-Tier (VN)</span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>1. Federal / National</td>
+                    <td>1. Trung ương (National)</td>
+                  </tr>
+                  <tr>
+                    <td>2. State / Territory</td>
+                    <td>2. Tỉnh / Thành phố TW</td>
+                  </tr>
+                  <tr>
+                    <td>3. Local / Municipal</td>
+                    <td>3. Huyện / Quận (District)</td>
+                  </tr>
+                  <tr>
+                    <td>—</td>
+                    <td>4. Xã / Phường (Commune)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p style="margin:0; font-size:0.85rem; color: var(--on-surface-variant);">
+              <span class="b-vi">Theo giáo trình Chapter 2.2: Mỗi cấp có đại biểu dân cử/quan chức bổ nhiệm riêng và thẩm quyền giải quyết các vấn đề cụ thể ở phạm vi tương ứng.</span>
+              <span class="b-en">Per Ch. 2.2: Each tier maintains its own elected/appointed officials and distinct policy jurisdictions.</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- 2.4 5 Elements of Citizen Engagement -->
+        <div class="card card--paper">
+          <h3 class="sub-heading"><span class="t-vi">5 YẾU TỐ THAM GIA CỦA CÔNG DÂN (CITIZEN ENGAGEMENT)</span><span class="t-en">5 LEVELS OF CITIZEN ENGAGEMENT</span></h3>
+          <div class="grid-3">
+            <div class="card"><span class="tag">1. INFORM (THÔNG TIN)</span><p style="margin:0; font-size:0.88rem;"><span class="b-vi">Cung cấp thông tin khách quan, minh bạch giúp người dân hiểu vấn đề và phương án.</span><span class="b-en">Provide balanced, transparent information on problems and alternatives.</span></p></div>
+            <div class="card"><span class="tag">2. CONSULT (THAM VẤN)</span><p style="margin:0; font-size:0.88rem;"><span class="b-vi">Lấy ý kiến phản hồi của công dân qua khảo sát, lấy ý kiến dự thảo luật.</span><span class="b-en">Obtain public feedback via surveys, hearings, and draft comments.</span></p></div>
+            <div class="card"><span class="tag">3. INVOLVE (LÔI CUỐN)</span><p style="margin:0; font-size:0.88rem;"><span class="b-vi">Làm việc trực tiếp cùng người dân trong quá trình hoạch định để bảo đảm mối quan tâm được cân nhắc.</span><span class="b-en">Work directly with citizens throughout the process so concerns are reflected.</span></p></div>
+            <div class="card"><span class="tag">4. COLLABORATE (HỢP TÁC)</span><p style="margin:0; font-size:0.88rem;"><span class="b-vi">Đối tác bình đẳng với cộng đồng trong từng khâu xây dựng lựa chọn và giải pháp.</span><span class="b-en">Partner with citizens in developing alternatives and preferred solutions.</span></p></div>
+            <div class="card card--coral-edge"><span class="tag tag--coral">5. EMPOWER (TRAO QUYỀN)</span><p style="margin:0; font-size:0.88rem;"><span class="b-vi">Trao quyền quyết định cuối cùng trực tiếp cho người dân (ngân sách có sự tham gia, trưng cầu dân ý).</span><span class="b-en">Place final decision-making in the hands of citizens (referendums, participatory budgeting).</span></p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 3: CHAPTER 3 - ROLE OF GOVERNMENT IN POLICY CYCLE & CBA     -->
+    <!-- =================================================================== -->
+    <section id="sec-ch3" class="retro-browser reveal">
+      <div class="browser-bar">
+        <div class="browser-controls" aria-hidden="true">
+          <span class="win-dot win-dot--coral"></span>
+          <span class="win-dot win-dot--paper"></span>
+          <span class="win-dot win-dot--ink"></span>
+        </div>
+        <div class="browser-address">pec3027e://chapter-03/market-failure-cba-cea</div>
+        <span class="browser-badge">Q3 · 25 PTS</span>
+      </div>
+
+      <div class="browser-body">
+        <div class="card-header-row">
+          <div>
+            <p class="kicker"><span class="t-vi">CHƯƠNG 3 · PHÂN TÍCH &amp; ĐÁNH GIÁ CHÍNH SÁCH</span><span class="t-en">CHAPTER 3 · POLICY ANALYSIS &amp; APPRAISAL</span></p>
+            <h2 class="section-heading">
+              <span class="t-vi">3. VAI TRÒ CHÍNH PHỦ TRONG CHU TRÌNH CHÍNH SÁCH</span>
+              <span class="t-en">3. GOVERNMENT ROLE IN THE POLICY CYCLE</span>
+            </h2>
+          </div>
+          <label class="topic-check" id="chk-wrap-3">
+            <input type="checkbox" id="chk-3" onchange="toggleTopic('chk-3')">
+            <span class="t-vi">XONG CHƯƠNG 3</span>
+            <span class="t-en">CH.3 DONE</span>
+          </label>
+        </div>
+
+        <!-- 3.1 4 Market Failures -->
+        <div>
+          <h3 class="sub-heading"><span class="t-vi">4 LOẠI THẤT BẠI THỊ TRƯỜNG (LÝ DO CAN THIỆP)</span><span class="t-en">4 TYPES OF MARKET FAILURE</span></h3>
+          <div class="grid-2">
+            <div class="card">
+              <span class="tag tag--coral">1. NATURAL MONOPOLY / OLIGOPOLY</span>
+              <p style="margin:0; font-size:0.9rem;">
+                <span class="b-vi"><strong>Độc quyền tự nhiên / Nhóm:</strong> Chi phí cố định khổng lồ khiến một nhà cung cấp hiệu quả hơn nhiều đối thủ (điện, nước sạch). Không điều tiết sẽ dẫn đến định giá độc quyền &rarr; Chính phủ kiểm soát giá hoặc quốc hữu hóa.</span>
+                <span class="b-en">Single firm supplies at lower cost (utilities, grid). Without regulation, monopoly pricing harms consumers &rarr; price caps or public ownership.</span>
+              </p>
+            </div>
+            <div class="card">
+              <span class="tag tag--coral">2. EXTERNALITIES (+/-)</span>
+              <p style="margin:0; font-size:0.9rem;">
+                <span class="b-vi"><strong>Ngoại tác tiêu cực &amp; tích cực:</strong> Chi phí/lợi ích tràn sang bên thứ ba không qua giá thị trường (ô nhiễm không khí = tiêu cực; tiêm chủng, giáo dục = tích cực) &rarr; Đánh thuế Pigou/quy định hoặc trợ cấp.</span>
+                <span class="b-en">Spillover costs (air pollution) or benefits (vaccines, education) unpriced by markets &rarr; taxes/regulation or subsidies.</span>
+              </p>
+            </div>
+            <div class="card">
+              <span class="tag tag--coral">3. ASYMMETRIC INFORMATION</span>
+              <p style="margin:0; font-size:0.9rem;">
+                <span class="b-vi"><strong>Thông tin bất cân xứng:</strong> Một bên giao dịch biết nhiều hơn bên kia (chất lượng thuốc, bảo hiểm y tế, an toàn thực phẩm) &rarr; Bắt buộc công bố thông tin, cấp phép, kiểm định chuẩn.</span>
+                <span class="b-en">One party holds superior information (food safety, medicine, insurance) &rarr; mandatory disclosure, licensing, inspections.</span>
+              </p>
+            </div>
+            <div class="card">
+              <span class="tag tag--coral">4. PUBLIC GOODS</span>
+              <p style="margin:0; font-size:0.9rem;">
+                <span class="b-vi"><strong>Hàng hóa công cộng:</strong> Không thể loại trừ (<em>non-excludable</em>) và không cạnh tranh (<em>non-rivalrous</em>) như quốc phòng, đèn đường &rarr; Phát sinh “kẻ ăn theo” (<em>free-rider</em>), tư nhân không sản xuất đủ &rarr; Nhà nước thu thuế cung ứng.</span>
+                <span class="b-en">Non-excludable &amp; non-rivalrous (national defense, streetlights). Free-rider problem prevents private supply &rarr; tax-funded public provision.</span>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3.2 5-Step Analysis, Solution Tree & 7 Evaluation Criteria -->
+        <div class="grid-asym">
+          <div class="card card--paper">
+            <h3 class="sub-heading"><span class="t-vi">QUY TRÌNH PHÂN TÍCH 5 BƯỚC &amp; CÂY GIẢI PHÁP (SOLUTION TREE)</span><span class="t-en">5-STEP ANALYSIS &amp; SOLUTION TREE</span></h3>
+            <ol class="clean-list" style="font-size: 0.92rem;">
+              <li><span class="b-vi"><strong>Xác định vấn đề (Define Problem):</strong> Thu thập dữ liệu, phân tích nguyên nhân gốc rễ (Problem Tree).</span><span class="b-en">Define problem &amp; root causes via Problem Tree.</span></li>
+              <li><span class="b-vi"><strong>Thu thập bằng chứng &amp; Tiêu chí (Evidence &amp; Criteria):</strong> Đặt thước đo so sánh khách quan.</span><span class="b-en">Assemble evidence and establish evaluative criteria.</span></li>
+              <li><span class="b-vi"><strong>Xây dựng phương án (Construct Alternatives):</strong> Chuyển “Problem Tree” thành “Solution Tree” (Mục tiêu &harr; Phương tiện).</span><span class="b-en">Convert Problem Tree into Solution Tree alternatives.</span></li>
+              <li><span class="b-vi"><strong>Dự báo kết quả (Project Outcomes):</strong> Dùng CBA/CEA ước lượng chi phí và tác động từng phương án.</span><span class="b-en">Project outcomes and weigh trade-offs via CBA/CEA.</span></li>
+              <li><span class="b-vi"><strong>Đối chiếu đánh đổi &amp; Kiến nghị (Confront Trade-offs &amp; Decide):</strong> Giải thích rõ giả định cốt lõi và điều kiện thực tế.</span><span class="b-en">Confront trade-offs, state key assumptions, and recommend choice.</span></li>
+            </ol>
+
+            <!-- Hand-crafted Editorial SVG Solution Tree Schematic -->
+            <div style="border: var(--border-thin); background: var(--surface-container-low); padding: var(--space-sm); margin-top: var(--space-xs);">
+              <svg viewBox="0 0 640 165" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sơ đồ Cây giải pháp Solution Tree Analysis">
+                <rect x="200" y="10" width="240" height="36" fill="var(--coral)" stroke="var(--ink-black)" stroke-width="1.5"/>
+                <text x="320" y="33" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700" fill="var(--ink-black)">POLICY GOAL (DESIRED IMPACT)</text>
+                <line x1="320" y1="46" x2="320" y2="66" stroke="var(--ink-black)" stroke-width="1.5"/>
+                <line x1="110" y1="66" x2="530" y2="66" stroke="var(--ink-black)" stroke-width="1.5"/>
+                <line x1="110" y1="66" x2="110" y2="84" stroke="var(--ink-black)" stroke-width="1.5"/>
+                <line x1="320" y1="66" x2="320" y2="84" stroke="var(--ink-black)" stroke-width="1.5"/>
+                <line x1="530" y1="66" x2="530" y2="84" stroke="var(--ink-black)" stroke-width="1.5"/>
+                <rect x="20" y="84" width="180" height="34" fill="var(--surface-container)" stroke="var(--ink-black)" stroke-width="1"/>
+                <text x="110" y="105" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="var(--ink-black)">ALT 1: REGULATION</text>
+                <rect x="230" y="84" width="180" height="34" fill="var(--surface-container)" stroke="var(--ink-black)" stroke-width="1"/>
+                <text x="320" y="105" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="var(--ink-black)">ALT 2: DIRECT SERVICE</text>
+                <rect x="440" y="84" width="180" height="34" fill="var(--surface-container)" stroke="var(--ink-black)" stroke-width="1"/>
+                <text x="530" y="105" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="var(--ink-black)">ALT 3: INCENTIVES</text>
+                <text x="320" y="148" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--on-surface-variant)">Means-Ends Logic: Root Cause → Objective → Concrete Instrument</text>
+              </svg>
+            </div>
+          </div>
+
+          <div class="card card--ink-edge">
+            <h3 class="sub-heading"><span class="t-vi">7 TIÊU CHÍ ĐÁNH GIÁ PHƯƠNG ÁN</span><span class="t-en">7 EVALUATION CRITERIA</span></h3>
+            <ol class="clean-list" style="font-size: 0.9rem;">
+              <li><strong>Effectiveness:</strong> <span class="t-vi">Mức độ đạt được mục tiêu đề ra.</span><span class="t-en">Degree to which goal is achieved.</span></li>
+              <li><strong>Efficiency:</strong> <span class="t-vi">Tỷ lệ kết quả / chi phí bỏ ra (tối đa hóa phúc lợi ròng).</span><span class="t-en">Benefits relative to costs.</span></li>
+              <li><strong>Equity:</strong> <span class="t-vi">Công bằng phân phối lợi ích và gánh nặng giữa các nhóm.</span><span class="t-en">Fairness across income/social groups.</span></li>
+              <li><strong>Social Acceptability:</strong> <span class="t-vi">Sự đồng thuận của công chúng và văn hóa xã hội.</span><span class="t-en">Public and cultural acceptance.</span></li>
+              <li><strong>Political Feasibility:</strong> <span class="t-vi">Khả năng được các bên quyền lực/lập pháp thông qua.</span><span class="t-en">Support from key political actors.</span></li>
+              <li><strong>Administrative Feasibility:</strong> <span class="t-vi">Năng lực bộ máy, nhân sự, ngân sách để thực thi.</span><span class="t-en">Agency capacity &amp; budget to execute.</span></li>
+              <li><strong>Technical Feasibility:</strong> <span class="t-vi">Công nghệ, hạ tầng kỹ thuật hiện có có đáp ứng không.</span><span class="t-en">Availability of required technology.</span></li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- 3.3 Interactive CBA (PV, NPV) & CEA Lab -->
+        <div class="card card--paper">
+          <div class="card-header-row">
+            <div>
+              <p class="kicker"><span class="t-vi">CÔNG CỤ PHÂN TÍCH KINH TẾ CHÍNH SÁCH</span><span class="t-en">ECONOMIC APPRAISAL TOOL</span></p>
+              <h3 class="sub-heading" style="margin:0;">
+                <span class="t-vi">MÔ PHỎNG PHÂN TÍCH CHI PHÍ – LỢI ÍCH (CBA: PV &amp; NPV) VS. CEA</span>
+                <span class="t-en">INTERACTIVE CBA (PV &amp; NPV) VS. CEA CALCULATOR</span>
+              </h3>
+            </div>
+            <span class="tag tag--coral">INTERACTIVE TOOL</span>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="kicker"><span class="t-vi">CÔNG THỨC CHUẨN (KATEX)</span><span class="t-en">STANDARD FORMULAS</span></div>
+              <p style="margin:0; font-size:0.9rem;">
+                $$PV = \frac{FV}{(1 + r)^t} \qquad NPV = \sum_{t=0}^{n} \frac{B_t - C_t}{(1 + r)^t}$$
+              </p>
+              <p style="margin:0; font-size:0.86rem; color: var(--on-surface-variant);">
+                <span class="b-vi"><strong>CBA (Cost-Benefit Analysis):</strong> Quy đổi cả chi phí và lợi ích về giá trị hiện tại bằng tiền; chọn dự án khi $NPV &gt; 0$.<br><strong>CEA (Cost-Effectiveness Analysis):</strong> Dùng khi lợi ích <em>không thể hoặc khó quy thành tiền</em> (sinh mạng, điểm thi, giảm tấn $CO_2$); tính chi phí trên 1 đơn vị kết quả đạt được.</span>
+                <span class="b-en"><strong>CBA:</strong> Monetizes both costs and benefits via discount rate $r$; feasible if $NPV &gt; 0$. <strong>CEA:</strong> Compares cost per non-monetary unit of outcome (lives saved, test scores, tons $CO_2$ reduced).</span>
+              </p>
+            </div>
+
+            <div class="card card--coral-edge" id="cba-result-card">
+              <div class="kicker"><span class="t-vi">KẾT QUẢ TÍNH TOÁN HIỆN TẠI</span><span class="t-en">LIVE NPV OUTPUT</span></div>
+              <div id="cba-npv-display" style="font-family: var(--font-headline); font-size: 2.1rem; font-weight: 700; color: var(--ink-black);">+0.00 tỷ</div>
+              <div id="cba-verdict" class="status-banner status-banner--ok"></div>
+            </div>
+          </div>
+
+          <div class="grid-asym" style="margin-top: var(--space-sm);">
+            <div class="card">
+              <div class="field-group">
+                <label class="field-label" for="cba-r-num"><span class="t-vi">Tỷ lệ chiết khấu xã hội r (%)</span><span class="t-en">Discount Rate r (%)</span></label>
+                <div class="range-row">
+                  <input type="range" id="cba-r-slider" min="1" max="15" step="0.5" value="5" oninput="syncCbaFromSlider('r', this.value)">
+                  <input type="number" class="input-box" id="cba-r-num" min="1" max="15" step="0.5" value="5" oninput="syncCbaFromNumber('r', this.value)">
+                </div>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="cba-c0-num"><span class="t-vi">Chi phí đầu tư ban đầu C₀ (tỷ đồng)</span><span class="t-en">Initial Capital Cost C₀</span></label>
+                <div class="range-row">
+                  <input type="range" id="cba-c0-slider" min="10" max="200" step="5" value="80" oninput="syncCbaFromSlider('c0', this.value)">
+                  <input type="number" class="input-box" id="cba-c0-num" min="10" max="200" step="5" value="80" oninput="syncCbaFromNumber('c0', this.value)">
+                </div>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="cba-b-num"><span class="t-vi">Lợi ích hàng năm Bₜ (tỷ đồng/năm)</span><span class="t-en">Annual Benefit Bₜ</span></label>
+                <div class="range-row">
+                  <input type="range" id="cba-b-slider" min="5" max="80" step="1" value="30" oninput="syncCbaFromSlider('b', this.value)">
+                  <input type="number" class="input-box" id="cba-b-num" min="5" max="80" step="1" value="30" oninput="syncCbaFromNumber('b', this.value)">
+                </div>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="cba-c-num"><span class="t-vi">Chi phí vận hành hàng năm Cₜ (tỷ đồng/năm)</span><span class="t-en">Annual Operating Cost Cₜ</span></label>
+                <div class="range-row">
+                  <input type="range" id="cba-c-slider" min="1" max="40" step="1" value="8" oninput="syncCbaFromSlider('c', this.value)">
+                  <input type="number" class="input-box" id="cba-c-num" min="1" max="40" step="1" value="8" oninput="syncCbaFromNumber('c', this.value)">
+                </div>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="cba-n-num"><span class="t-vi">Vòng đời dự án n (năm)</span><span class="t-en">Horizon n (years)</span></label>
+                <div class="range-row">
+                  <input type="range" id="cba-n-slider" min="2" max="10" step="1" value="5" oninput="syncCbaFromSlider('n', this.value)">
+                  <input type="number" class="input-box" id="cba-n-num" min="2" max="10" step="1" value="5" oninput="syncCbaFromNumber('n', this.value)">
+                </div>
+              </div>
+            </div>
+
+            <div class="chart-box">
+              <div class="kicker" style="margin-bottom: var(--space-xs);"><span class="t-vi">DÒNG TIỀN CHIẾT KHẤU PV THEO NĂM</span><span class="t-en">DISCOUNTED NET CASH FLOW (PV) BY YEAR</span></div>
+              <div style="position: relative; height: 230px; width: 100%;">
+                <canvas id="cbaChart" aria-label="Biểu đồ dòng tiền chiết khấu PV theo từng năm"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3.4 Top-down vs Bottom-up & Impacts vs Outcomes + 5 Evaluation Criteria -->
+        <div class="grid-2">
+          <div class="card">
+            <h3 class="sub-heading"><span class="t-vi">THỰC THI: TOP-DOWN VS. BOTTOM-UP</span><span class="t-en">IMPLEMENTATION: TOP-DOWN VS. BOTTOM-UP</span></h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Top-Down (<span class="t-vi">Từ trên xuống</span><span class="t-en">Top-Down</span>)</th>
+                    <th>Bottom-Up (<span class="t-vi">Từ dưới lên</span><span class="t-en">Bottom-Up</span>)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="b-vi">Xuất phát từ mục tiêu pháp lý rõ ràng của trung ương, mệnh lệnh thứ bậc và kiểm soát tuân thủ.</span><span class="b-en">Starts from clear statutory goals at top, hierarchical command &amp; compliance.</span></td>
+                    <td><span class="b-vi">Xuất phát từ cán bộ tuyến đầu (<em>street-level bureaucrats</em>) và điều kiện thực tiễn địa phương.</span><span class="b-en">Starts with street-level bureaucrats and local conditions/discretion.</span></td>
+                  </tr>
+                  <tr>
+                    <td><span class="b-vi">Ưu: Thống nhất toàn quốc. Nhược: Dễ cứng nhắc, xa thực tế cơ sở.</span><span class="b-en">Pro: Uniformity. Con: Rigid, may miss local realities.</span></td>
+                    <td><span class="b-vi">Ưu: Linh hoạt thích nghi. Nhược: Nguy cơ sai lệch mục tiêu ban đầu.</span><span class="b-en">Pro: Adaptive. Con: Risk of goal drift/inconsistency.</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card card--coral-edge">
+            <h3 class="sub-heading"><span class="t-vi">ĐÁNH GIÁ: IMPACTS VS. OUTCOMES &amp; 5 TIÊU CHÍ</span><span class="t-en">EVALUATION: IMPACTS VS. OUTCOMES &amp; 5 CRITERIA</span></h3>
+            <p style="margin:0; font-size:0.9rem;">
+              <span class="b-vi"><strong>Thomas Dye (4.1.1):</strong> Không thể chỉ đếm <em>Outputs</em> (số tiền chi trên đầu học sinh, số lượt bắt giữ — “đếm số lần chim vỗ cánh”), mà phải đo <em>Outcomes / Policy Impacts</em> — tác động thực tế lâu dài lên đời sống xã hội (“chim bay được bao xa”).</span>
+              <span class="b-en"><strong>Thomas Dye (4.1.1):</strong> Do not merely count <em>outputs</em> (“how many times the bird flaps its wings”); measure actual <em>outcomes &amp; impacts</em> (“how far the bird has flown”).</span>
+            </p>
+            <div style="display:flex; flex-wrap:wrap; gap: var(--space-xs); margin-top: var(--space-xs);">
+              <span class="tag">1. Effectiveness (Hiệu quả)</span>
+              <span class="tag">2. Efficiency (Hiệu suất)</span>
+              <span class="tag">3. Impact (Tác động)</span>
+              <span class="tag">4. Relevance (Tính phù hợp)</span>
+              <span class="tag tag--coral">5. Sustainability (Tính bền vững)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 4: CHAPTER 4 - GOVERNMENT OF VIETNAM & PUBLIC POLICY        -->
+    <!-- =================================================================== -->
+    <section id="sec-ch4" class="retro-browser retro-browser--ink reveal">
+      <div class="browser-bar">
+        <div class="browser-controls" aria-hidden="true">
+          <span class="win-dot win-dot--ink"></span>
+          <span class="win-dot win-dot--paper"></span>
+          <span class="win-dot win-dot--coral"></span>
+        </div>
+        <div class="browser-address">pec3027e://chapter-04/vietnam-government-policy</div>
+        <span class="browser-badge">Q4 · 30 PTS</span>
+      </div>
+
+      <div class="browser-body">
+        <div class="card-header-row">
+          <div>
+            <p class="kicker"><span class="t-vi">CHƯƠNG 4 · THỂ CHẾ CHÍNH TRỊ &amp; HOẠCH ĐỊNH TẠI VIỆT NAM</span><span class="t-en">CHAPTER 4 · VIETNAM POLITICAL SYSTEM &amp; POLICYMAKING</span></p>
+            <h2 class="section-heading">
+              <span class="t-vi">4. CHÍNH PHỦ VIỆT NAM VÀ CHÍNH SÁCH CÔNG</span>
+              <span class="t-en">4. THE GOVERNMENT OF VIETNAM AND PUBLIC POLICY</span>
+            </h2>
+          </div>
+          <label class="topic-check" id="chk-wrap-4">
+            <input type="checkbox" id="chk-4" onchange="toggleTopic('chk-4')">
+            <span class="t-vi">XONG CHƯƠNG 4</span>
+            <span class="t-en">CH.4 DONE</span>
+          </label>
+        </div>
+
+        <!-- 4.1 Political System & 5 Central Institutions -->
+        <div class="grid-asym">
+          <div class="card">
+            <h3 class="sub-heading"><span class="t-vi">HỆ THỐNG CHÍNH TRỊ &amp; 5 THIẾT CHẾ TRUNG ƯƠNG</span><span class="t-en">POLITICAL SYSTEM &amp; 5 CENTRAL INSTITUTIONS</span></h3>
+            <div class="grid-3">
+              <div class="card card--coral-edge">
+                <span class="tag tag--coral">1. ĐẢNG CỘNG SẢN VN</span>
+                <p style="margin:0; font-size:0.86rem;"><span class="b-vi">Lực lượng lãnh đạo Nhà nước và xã hội; đề ra cương lĩnh, đường lối chính trị định hướng chính sách công.</span><span class="b-en">Leading force of the State and society; sets strategic political direction.</span></p>
+              </div>
+              <div class="card card--ink-edge">
+                <span class="tag tag--ink">2. NHÀ NƯỚC CHXHCN VN</span>
+                <p style="margin:0; font-size:0.86rem;"><span class="b-vi">Trụ cột trung tâm quản lý xã hội bằng Hiến pháp và pháp luật; thể chế hóa chủ trương thành luật và chính sách.</span><span class="b-en">Central administrative apparatus governing through Constitution &amp; law.</span></p>
+              </div>
+              <div class="card">
+                <span class="tag">3. MẶT TRẬN TỔ QUỐC &amp; ĐOÀN THỂ</span>
+                <p style="margin:0; font-size:0.86rem;"><span class="b-vi">Cơ sở chính trị của chính quyền nhân dân; tập hợp đại đoàn kết, giám sát và phản biện xã hội.</span><span class="b-en">Political base of people's power; social supervision and policy critique.</span></p>
+              </div>
+            </div>
+
+            <div class="table-wrap" style="margin-top: var(--space-sm);">
+              <table>
+                <thead>
+                  <tr>
+                    <th><span class="t-vi">5 Thiết chế Trung ương</span><span class="t-en">5 Central Institutions</span></th>
+                    <th><span class="t-vi">Chức năng hiến định cốt lõi</span><span class="t-en">Core Constitutional Role</span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>1. Quốc hội</strong> (National Assembly)</td><td><span class="b-vi">Cơ quan đại biểu cao nhất, quyền lực nhà nước cao nhất: Lập hiến, lập pháp, quyết định vấn đề quan trọng và giám sát tối cao.</span><span class="b-en">Highest representative &amp; state power organ: constitutional/legislative power, supreme oversight.</span></td></tr>
+                  <tr><td><strong>2. Chủ tịch nước</strong> (State President)</td><td><span class="b-vi">Nguyên thủ quốc gia, thay mặt nước CHXHCN Việt Nam về đối nội và đối ngoại; công bố Hiến pháp, luật.</span><span class="b-en">Head of State representing Vietnam in domestic and foreign affairs; promulgates laws.</span></td></tr>
+                  <tr><td><strong>3. Chính phủ</strong> (The Government)</td><td><span class="b-vi">Cơ quan hành chính nhà nước cao nhất, thực hiện quyền hành pháp, cơ quan chấp hành của Quốc hội; ban hành nghị định, nghị quyết.</span><span class="b-en">Highest state administrative organ exercising executive power; issues decrees &amp; resolutions.</span></td></tr>
+                  <tr><td><strong>4. TAND Tối cao</strong> (Supreme People's Court)</td><td><span class="b-vi">Cơ quan xét xử cao nhất, thực hiện quyền tư pháp, bảo vệ công lý và quyền con người.</span><span class="b-en">Highest judicial organ exercising judicial power and protecting justice.</span></td></tr>
+                  <tr><td><strong>5. VKSND Tối cao</strong> (Supreme People's Procuracy)</td><td><span class="b-vi">Thực hành quyền công tố và kiểm sát hoạt động tư pháp.</span><span class="b-en">Exercises prosecutorial power and supervises judicial activities.</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- 4.2 PAR 2021-2030 & 3 Policy Actor Groups -->
+          <div style="display:grid; gap: var(--space-md);">
+            <div class="card card--coral-edge">
+              <h3 class="sub-heading"><span class="t-vi">CẢI CÁCH HÀNH CHÍNH 2021–2030 (NQ 76/NQ-CP)</span><span class="t-en">PUBLIC ADMIN REFORM 2021–2030</span></h3>
+              <ol class="clean-list" style="font-size:0.88rem;">
+                <li><span class="b-vi">Cải cách thể chế (hoàn thiện pháp luật đồng bộ).</span><span class="b-en">Institutional reform.</span></li>
+                <li><span class="b-vi">Cải cách thủ tục hành chính (cơ chế một cửa, cắt giảm chi phí tuân thủ).</span><span class="b-en">Administrative procedure reform (one-stop shop).</span></li>
+                <li><span class="b-vi">Cải cách tổ chức bộ máy hành chính tinh gọn, hiệu lực.</span><span class="b-en">Streamlining organizational apparatus.</span></li>
+                <li><span class="b-vi">Cải cách chế độ công vụ (nâng chuẩn đội ngũ cán bộ, công chức).</span><span class="b-en">Civil service &amp; merit reform.</span></li>
+                <li><span class="b-vi">Cải cách tài chính công (hiệu quả chi ngân sách).</span><span class="b-en">Public finance reform.</span></li>
+                <li><span class="b-vi">Xây dựng và phát triển Chính phủ điện tử, Chính phủ số.</span><span class="b-en">E-Government and Digital Government.</span></li>
+              </ol>
+            </div>
+
+            <div class="card">
+              <h3 class="sub-heading"><span class="t-vi">3 NHÓM CHỦ THỂ CHÍNH SÁCH TẠI VN</span><span class="t-en">3 POLICY ACTOR GROUPS IN VIETNAM</span></h3>
+              <ul class="clean-list" style="font-size:0.88rem;">
+                <li><span class="b-vi"><strong>Nhóm 1 — Chủ thể lãnh đạo chính trị:</strong> Đảng Cộng sản Việt Nam (định hướng chiến lược).</span><span class="b-en">Political leadership (Communist Party of Vietnam).</span></li>
+                <li><span class="b-vi"><strong>Nhóm 2 — Chủ thể nhà nước chính thức:</strong> Quốc hội, Chính phủ, Bộ ngành, HĐND/UBND các cấp (ban hành &amp; thực thi).</span><span class="b-en">Formal state institutions (NA, Government, Ministries, People's Councils/Committees).</span></li>
+                <li><span class="b-vi"><strong>Nhóm 3 — Chủ thể xã hội &amp; đối tượng thụ hưởng:</strong> MTTQ, hiệp hội, doanh nghiệp, viện nghiên cứu/chuyên gia, báo chí, công dân (tham vấn, phản biện, giám sát).</span><span class="b-en">Societal actors (Fatherland Front, businesses, experts, media, citizens).</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4.3 Interactive Vietnam Policymaking Workflows (NA 6, Gov 4, PPC 4) -->
+        <div class="card card--paper">
+          <div class="card-header-row">
+            <h3 class="sub-heading" style="margin:0;">
+              <span class="t-vi">QUY TRÌNH BAN HÀNH CHÍNH SÁCH TẠI VIỆT NAM (CHỌN CƠ QUAN)</span>
+              <span class="t-en">VIETNAM POLICYMAKING PROCESSES (SELECT AUTHORITY)</span>
+            </h3>
+            <span class="tag tag--coral">INTERACTIVE WORKFLOW</span>
+          </div>
+
+          <div class="tab-strip">
+            <button type="button" class="btn is-active" id="vn-proc-na" onclick="selectVnProcess('na')"><span class="t-vi">Quốc hội (6 bước)</span><span class="t-en">National Assembly (6 steps)</span></button>
+            <button type="button" class="btn" id="vn-proc-gov" onclick="selectVnProcess('gov')"><span class="t-vi">Chính phủ (4 bước)</span><span class="t-en">The Government (4 steps)</span></button>
+            <button type="button" class="btn" id="vn-proc-ppc" onclick="selectVnProcess('ppc')"><span class="t-vi">HĐND cấp tỉnh (4 bước)</span><span class="t-en">Provincial People's Council (4 steps)</span></button>
+          </div>
+
+          <div id="vn-proc-detail" style="margin-top: var(--space-sm);"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 5: ESSAY EXAM LAB (PART I Q1-Q3 & PART II Q4 CASE STUDY)    -->
+    <!-- =================================================================== -->
+    <section id="sec-practice" class="retro-browser reveal">
+      <div class="browser-bar">
+        <div class="browser-controls" aria-hidden="true">
+          <span class="win-dot win-dot--coral"></span>
+          <span class="win-dot win-dot--paper"></span>
+          <span class="win-dot win-dot--ink"></span>
+        </div>
+        <div class="browser-address">pec3027e://exam-lab/part1-and-part2-case-study</div>
+        <span class="browser-badge">WRITING LAB · 100 PTS</span>
+      </div>
+
+      <div class="browser-body">
+        <div class="card-header-row">
+          <div>
+            <p class="kicker"><span class="t-vi">PHÒNG LUYỆN THI TỰ LUẬN CHUẨN FINAL EXAM REVISION</span><span class="t-en">FINAL EXAM REVISION ESSAY LAB</span></p>
+            <h2 class="section-heading">
+              <span class="t-vi">5. LUYỆN THI TỰ LUẬN: PART I &amp; PART II (CASE STUDY)</span>
+              <span class="t-en">5. ESSAY PRACTICE: PART I (Q1–Q3) &amp; PART II (CASE STUDY)</span>
+            </h2>
+          </div>
+          <label class="topic-check" id="chk-wrap-5">
+            <input type="checkbox" id="chk-5" onchange="toggleTopic('chk-5')">
+            <span class="t-vi">ĐÃ LUYỆN ĐỀ</span>
+            <span class="t-en">LAB DONE</span>
+          </label>
+        </div>
+
+        <!-- PART I: Q1, Q2, Q3 Interactive Selector + Essay Pad -->
+        <div class="card card--paper">
+          <div class="card-header-row">
+            <h3 class="sub-heading" style="margin:0;">
+              <span class="t-vi">PART I: CÂU HỎI LÝ THUYẾT &amp; VẬN DỤNG (Q1–Q3)</span>
+              <span class="t-en">PART I: THEORY &amp; APPLICATION (Q1–Q3)</span>
+            </h3>
+            <span class="tag tag--ink">Explain &amp; Apply</span>
+          </div>
+
+          <div class="tab-strip">
+            <button type="button" class="btn is-active" id="exam-tab-q1" onclick="selectPart1Question('q1')">Q1 · Ch.1 (20 pts · 25')</button>
+            <button type="button" class="btn" id="exam-tab-q2" onclick="selectPart1Question('q2')">Q2 · Ch.2 (25 pts · 25')</button>
+            <button type="button" class="btn" id="exam-tab-q3" onclick="selectPart1Question('q3')">Q3 · Ch.3 (25 pts · 35')</button>
+          </div>
+
+          <div id="part1-prompt-box" class="card card--coral-edge" style="margin-top: var(--space-sm);"></div>
+
+          <!-- Interactive Timed Essay Writing Pad -->
+          <div class="grid-asym" style="margin-top: var(--space-sm);">
+            <div class="card">
+              <div class="card-header-row">
+                <label class="field-label" for="essay-pad">
+                  <span class="t-vi">SOẠN THẢO BÀI LÀM TỰ LUẬN (TỰ ĐỘNG LƯU)</span>
+                  <span class="t-en">TIMED ESSAY PRACTICE PAD (AUTO-SAVED)</span>
+                </label>
+                <span class="tag" id="word-count-badge">0 words</span>
+              </div>
+              <textarea id="essay-pad" class="textarea-box" oninput="handleEssayInput(this.value)" placeholder="Nhập câu trả lời phần (a) và (b) của bạn tại đây để luyện tốc độ viết thi 120 phút..."></textarea>
+
+              <div class="control-row">
+                <div style="display:flex; flex-wrap:wrap; gap: var(--space-sm); align-items:center;">
+                  <span class="tag tag--coral" id="timer-display" style="font-size: 1rem;">25:00</span>
+                  <button type="button" class="btn" id="timer-toggle-btn" onclick="toggleExamTimer()">
+                    <span class="t-vi">BẮT ĐẦU ĐẾM GIỜ</span><span class="t-en">START TIMER</span>
+                  </button>
+                  <button type="button" class="btn" id="timer-reset-btn" onclick="resetExamTimer()">
+                    <span class="t-vi">ĐẶT LẠI</span><span class="t-en">RESET TIME</span>
+                  </button>
+                </div>
+                <button type="button" class="btn" id="clear-essay-btn" onclick="clearCurrentEssay(this)">
+                  <span class="t-vi">XÓA BÀI VIẾT</span><span class="t-en">CLEAR DRAFT</span>
+                </button>
+              </div>
+              <div id="essay-status-msg" style="font-size: 0.82rem; color: var(--on-surface-variant);"></div>
+            </div>
+
+            <div class="card">
+              <div class="kicker"><span class="t-vi">TỰ CHẤM ĐIỂM THEO RUBRIC</span><span class="t-en">SELF-CHECK RUBRIC</span></div>
+              <div id="rubric-checklist" style="display:grid; gap: var(--space-xs);"></div>
+              <details class="doodle-details" style="margin-top: var(--space-xs);">
+                <summary>
+                  <span><span class="t-vi">XEM BÀI MẪU THAM KHẢO (DYE / KRAFT &amp; FURLONG)</span><span class="t-en">VIEW MODEL ANSWER</span></span>
+                  <span>+</span>
+                </summary>
+                <div class="details-body" id="part1-model-answer"></div>
+              </details>
+            </div>
+          </div>
+        </div>
+
+        <!-- PART II: Q4 CASE STUDY (30 PTS) + EXTENDED CASES -->
+        <div class="card card--paper">
+          <div class="card-header-row">
+            <h3 class="sub-heading" style="margin:0;">
+              <span class="t-vi">PART II: CASE STUDY (Q4 — 30 ĐIỂM) &amp; BÀI MẪU HOÀN CHỈNH</span>
+              <span class="t-en">PART II: CASE STUDY (Q4 — 30 PTS) &amp; MODEL SOLUTION</span>
+            </h3>
+            <span class="tag tag--coral">30 PTS · 35 MIN</span>
+          </div>
+
+          <!-- Complete Model Case: Public Library Access -->
+          <div class="card card--coral-edge">
+            <div class="card-header-row">
+              <h4 class="sub-heading" style="margin:0;">
+                <span class="t-vi">BÀI MẪU HOÀN CHỈNH: PUBLIC LIBRARY ACCESS (TIẾP CẬN THƯ VIỆN CÔNG CỘNG)</span>
+                <span class="t-en">COMPLETE MODEL CASE: PUBLIC LIBRARY ACCESS</span>
+              </h4>
+              <span class="tag tag--ink">MODEL CASE</span>
+            </div>
+            <p style="margin:0; font-size:0.92rem;">
+              <span class="b-vi"><strong>Bối cảnh tình huống:</strong> Một thành phố nhận thấy số lượng người dân có thu nhập thấp, học sinh và người cao tuổi sử dụng thư viện công cộng giảm mạnh vào buổi tối và cuối tuần do thư viện đóng cửa lúc 17h00 để cắt giảm ngân sách vận hành, trong khi khu vực ngoại thành thiếu điểm truy cập Internet và tài liệu học tập. Chính quyền cân nhắc hai phương án: <em>(1) Quản lý trực tiếp (Direct Public Management)</em> mở rộng giờ phục vụ đến 21h00 và mở điểm thư viện lưu động; hoặc <em>(2) Cơ chế thị trường / Hợp đồng xã hội hóa</em> thu phí thành viên buổi tối để bù chi phí.</span>
+              <span class="b-en"><strong>Case Context:</strong> A municipality sees falling evening/weekend usage among low-income students and seniors because public libraries close at 5 PM to save operating costs, while outer wards lack free internet access. Officials compare: <em>(1) Direct Public Management</em> extending hours to 9 PM + mobile branches vs. <em>(2) Market Mechanism / Fee-charging</em> evening passes to cover costs.</span>
+            </p>
+
+            <div class="grid-2" style="margin-top: var(--space-xs);">
+              <div class="card">
+                <div class="kicker">PHẦN (a) — CHÍNH PHỦ &amp; CÔNG CỤ CHÍNH SÁCH (15 PTS)</div>
+                <p style="margin:0; font-size:0.88rem;">
+                  <span class="b-vi"><strong>1. Vai trò Chính phủ (Ch.2 &amp; Ch.4):</strong> Chính quyền thành phố thực hiện chức năng <em>cung cấp dịch vụ công thiết yếu</em> nhằm khắc phục thất bại thị trường về hàng hóa khuyến dụng/ngoại tác tích cực của tri thức và bình đẳng tiếp cận thông tin. Tại Việt Nam, UBND/HĐND cấp tỉnh chịu trách nhiệm phân bổ ngân sách văn hóa-giáo dục địa phương theo định hướng Cải cách hành chính (lấy người dân làm trung tâm).<br><strong>2. Hai công cụ:</strong> Thư viện công là điển hình của <em>Quản lý trực tiếp (Direct Public Management)</em>; thu phí buổi tối thuộc <em>Cơ chế thị trường (Market Mechanism)</em>.</span>
+                  <span class="b-en"><strong>1. Role &amp; Authority:</strong> Municipal government delivers essential public services to correct positive externalities of literacy and equitable access. In Vietnam, Provincial People's Council/Committee governs local cultural-education budgets.<br><strong>2. Instruments:</strong> Public library delivery exemplifies <em>Direct Public Management</em>; charging evening fees exemplifies <em>Market Mechanism</em>.</span>
+                </p>
+              </div>
+
+              <div class="card">
+                <div class="kicker">PHẦN (b) — SO SÁNH EFFICIENCY VS. EQUITY &amp; KIẾN NGHỊ (15 PTS)</div>
+                <p style="margin:0; font-size:0.88rem;">
+                  <span class="b-vi"><strong>1. So sánh:</strong> Thu phí buổi tối giúp tăng <em>Efficiency</em> (giảm gánh nặng ngân sách ngắn hạn) nhưng vi phạm nghiêm trọng <em>Equity</em> (loại trừ học sinh nghèo và người cao tuổi — nhóm thụ hưởng mục tiêu). Mở rộng giờ phục vụ bằng ngân sách công tốn chi phí cao hơn nhưng tối đa hóa công bằng và tác động xã hội dài hạn (<em>Outcomes</em>).<br><strong>2. Kiến nghị &amp; Giả định:</strong> Chọn Phương án 1 kết hợp luân chuyển nhân sự ca tối và điểm đọc số hóa. <em>Giả định then chốt:</em> Nhu cầu học tập buổi tối của nhóm thu nhập thấp đủ lớn để chi phí biên trên mỗi lượt tiếp cận thấp hơn lợi ích giáo dục dài hạn.</span>
+                  <span class="b-en"><strong>1. Trade-offs:</strong> Evening user fees improve short-term fiscal <em>Efficiency</em> but severely harm <em>Equity</em> by excluding low-income students/seniors. Extending tax-funded hours raises cost but maximizes long-term social <em>Outcomes</em>.<br><strong>2. Recommendation &amp; Key Assumption:</strong> Select Direct Public Management with staggered shift scheduling; <em>key assumption:</em> evening demand among underserved groups is high enough that social benefit exceeds marginal staffing cost.</span>
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Extended Practice Cases -->
+          <h4 class="sub-heading" style="margin-top: var(--space-sm);">
+            <span class="t-vi">TÌNH HUỐNG LUYỆN TẬP MỞ RỘNG (CHỌN TỪNG TÌNH HUỐNG)</span>
+            <span class="t-en">EXTENDED PRACTICE CASES (FROM COURSE SOURCES)</span>
+          </h4>
+          <div class="tab-strip">
+            <button type="button" class="btn is-active" id="case-btn-cross" onclick="selectCaseStudy('cross')">1. School Crossings (Revision)</button>
+            <button type="button" class="btn" id="case-btn-queue" onclick="selectCaseStudy('queue')">2. City Service Queues (Revision)</button>
+            <button type="button" class="btn" id="case-btn-park" onclick="selectCaseStudy('park')">3. Urban Parking &amp; Climate (Kraft/Revision)</button>
+          </div>
+          <div id="case-study-detail" class="card" style="margin-top: var(--space-xs);"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER / SOURCES CREDITING -->
+    <footer class="card card--paper" style="font-size: 0.85rem;">
+      <div class="card-header-row">
+        <div>
+          <div class="kicker"><span class="t-vi">NGUỒN TÀI LIỆU ĐỐI CHIẾU</span><span class="t-en">GROUNDED COURSE SOURCES</span></div>
+          <p style="margin: var(--space-xs) 0 0 0;">
+            <span class="b-vi">Tổng hợp từ giáo trình và tài liệu học phần <strong>Government and Public Policy (PEC3027-E)</strong>: Chapters 1.1–1.3, 2.2, Exercise 2.1, Final Exam Revision Outline, Đề thi giữa kỳ &amp; Hướng dẫn giải chi tiết, cùng giáo trình <em>Understanding Public Policy</em> (Thomas R. Dye), <em>Public Policy</em> (Michael E. Kraft &amp; Scott R. Furlong), và <em>An Introduction to the Policy Process</em> (Thomas A. Birkland).</span>
+            <span class="b-en">Compiled from PEC3027-E lecture slides (Ch. 1.1–1.3, 2.2, Ex. 2.1), Final Exam Revision Outline, Midterm Exam Guide, and textbooks by Thomas R. Dye, Michael E. Kraft &amp; Scott R. Furlong, and Thomas A. Birkland.</span>
+          </p>
+        </div>
+        <button type="button" class="btn" id="reset-progress-btn" onclick="resetAllProgress(this)">
+          <span class="t-vi">XÓA TIẾN ĐỘ ÔN</span>
+          <span class="t-en">RESET PROGRESS</span>
+        </button>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Gemini Notebook Shim API -->
+  <api-shim></api-shim>
+
+  <script>
+    // =========================================================================
+    // STATE & DATA (Backtick template literals everywhere for safe escaping)
+    // =========================================================================
+    const appState = {
+      lang: `vi`,
+      checkedTopics: {},
+      activeCycleStage: 1,
+      activeStructure: `unitary`,
+      activeVnProcess: `na`,
+      activePart1Q: `q1`,
+      activeCase: `cross`,
+      essays: { q1: ``, q2: ``, q3: `` },
+      rubricChecks: {},
+      cba: { r: 5, c0: 80, b: 30, c: 8, n: 5 }
+    };
+
+    const CYCLE_DATA = {
+      1: {
+        viTitle: `Bước 1: Nhận diện vấn đề (Problem Identification)`,
+        enTitle: `Stage 1: Problem Identification`,
+        viTask: `Nhận diện và định nghĩa một vấn đề công cộng xuất phát từ đòi hỏi của công dân, dữ liệu thực tế hoặc khủng hoảng cần nhà nước chú ý.`,
+        enTask: `Recognize and define a public problem through demands from individuals/groups or empirical records.`,
+        viParticipants: `Công dân, nhóm lợi ích, truyền thông đại chúng, cơ quan tiếp nhận hồ sơ, nhà nghiên cứu.`,
+        enParticipants: `Citizens, interest groups, mass media, frontline agencies.`,
+        viExample: `Hồ sơ cho thấy tình trạng xếp hàng ùn tắc kéo dài tại văn phòng dịch vụ công thành phố (Final Exam Revision).`,
+        enExample: `Records show long queues at a city service office (Final Exam Revision).`
+      },
+      2: {
+        viTitle: `Bước 2: Hoạch định chương trình nghị sự (Agenda Setting)`,
+        enTitle: `Stage 2: Agenda Setting`,
+        viTask: `Thu hút sự chú ý của truyền thông và giới chức công quyền để lựa chọn vấn đề nào được đưa vào chương trình làm việc chính thức. Phân biệt 2 cơ chế: <strong>Bottom-up</strong> (từ dưới lên: áp lực cộng đồng, báo chí, biểu tình buộc chính phủ quan tâm) vs. <strong>Top-down</strong> (từ trên xuống: lãnh đạo, cơ quan chuyên môn chủ động đặt vấn đề ưu tiên).`,
+        enTask: `Focus media and officials' attention on specific problems for official action. Contrasts <strong>Bottom-up</strong> (public/media pressure pushing issues up) vs. <strong>Top-down</strong> (elites/officials initiating priorities).`,
+        viParticipants: `Truyền thông đại chúng, quan chức chính phủ, lãnh đạo hành pháp, Ủy ban nghị viện, các tổ chức vận động.`,
+        enParticipants: `Mass media, public officials, executive leaders, legislative committees.`,
+        viExample: `Lãnh đạo thành phố đưa vấn đề quá tải xếp hàng vào chương trình công tác ưu tiên quý của cơ quan.`,
+        enExample: `Officials put service queues on the office's official work agenda.`
+      },
+      3: {
+        viTitle: `Bước 3: Hoạch định giải pháp chính sách (Policy Formulation)`,
+        enTitle: `Stage 3: Policy Formulation`,
+        viTask: `Phát triển, thiết kế và so sánh các phương án hành động khả thi (kết hợp mục tiêu và công cụ chính sách) để giải quyết vấn đề.`,
+        enTask: `Develop and compare feasible policy proposals and instruments to address the issue.`,
+        viParticipants: `Viện nghiên cứu (Think tanks), văn phòng hành pháp/Tổng thống, ủy ban lập pháp, nhóm lợi ích, chuyên gia phân tích.`,
+        enParticipants: `Think tanks, White House/executive staff, congressional committees, interest groups.`,
+        viExample: `Cán bộ chuyên môn so sánh phương án đặt lịch hẹn trực tuyến (Appointment system) với mở thêm quầy tiếp nhận thứ hai.`,
+        enExample: `Staff compare an online appointment system against opening a second service counter.`
+      },
+      4: {
+        viTitle: `Bước 4: Hợp pháp hóa chính sách (Policy Legitimation)`,
+        enTitle: `Stage 4: Policy Legitimation`,
+        viTask: `Lựa chọn một phương án và trao cho nó hiệu lực pháp lý chính thức thông qua bỏ phiếu, phê duyệt luật, nghị định hoặc phán quyết tòa án.`,
+        enTask: `Give the selected option formal legal force and political backing via enactment.`,
+        viParticipants: `Quốc hội / Nghị viện, Chủ tịch nước / Tổng thống, Chính phủ, Tòa án.`,
+        enParticipants: `Legislature (Congress/NA), President/Executive, Courts.`,
+        viExample: `Cơ quan có thẩm quyền chính thức phê duyệt quy chế triển khai hệ thống đặt lịch hẹn công dân.`,
+        enExample: `An authorized body formally approves the appointment system.`
+      },
+      5: {
+        viTitle: `Bước 5: Thực thi chính sách (Policy Implementation)`,
+        enTitle: `Stage 5: Policy Implementation`,
+        viTask: `Đưa quyết định đã được thông qua vào vận hành thực tế thông qua bộ máy hành chính, phân bổ ngân sách, ban hành quy định hướng dẫn.`,
+        enTask: `Put the approved policy into operation via government bureaucracies, budgets, and rules.`,
+        viParticipants: `Các bộ, cơ quan hành pháp, chính quyền địa phương, công chức trực tiếp thực thi (street-level bureaucrats).`,
+        enParticipants: `Executive agencies, bureaucracies, local governments, frontline staff.`,
+        viExample: `Nhân viên vận hành phân bổ khung giờ hẹn trên hệ thống và thông báo cho người nộp hồ sơ.`,
+        enExample: `Staff assign appointment slots and notify applicants.`
+      },
+      6: {
+        viTitle: `Bước 6: Đánh giá chính sách (Policy Evaluation)`,
+        enTitle: `Stage 6: Policy Evaluation`,
+        viTask: `Rà soát, đo lường kết quả (<em>outcomes</em>) và tác động thực tế (<em>impacts</em>) đối chiếu với mục tiêu đề ra ban đầu; phát hiện sai lệch hoặc tác dụng phụ.`,
+        enTask: `Review actual outcomes and impacts against stated objectives; assess costs and side effects.`,
+        viParticipants: `Cơ quan nhà nước tự đánh giá, chuyên gia tư vấn độc lập, Think tanks, truyền thông đại chúng, công chúng.`,
+        enParticipants: `Government agencies, outside consultants, think tanks, mass media, general public.`,
+        viExample: `Chuyên viên phân tích đối chiếu thời gian chờ thực tế sau triển khai với mục tiêu cam kết ban đầu.`,
+        enExample: `Analysts compare actual waiting times against the target benchmark.`
+      },
+      7: {
+        viTitle: `Bước 7: Thay đổi chính sách (Policy Change)`,
+        enTitle: `Stage 7: Policy Change`,
+        viTask: `Điều chỉnh, sửa đổi mục tiêu hoặc công cụ chính sách (hoặc chấm dứt) dựa trên thông tin đánh giá mới hoặc sự thay đổi bối cảnh chính trị – xã hội (Chapter 1.3).`,
+        enTask: `Modify policy goals and means in light of new information or shifting political environment (Ch. 1.3).`,
+        viParticipants: `Think tanks, Tổng thống và văn phòng hành pháp, Ủy ban nghị viện, Nhóm lợi ích.`,
+        enParticipants: `Think tanks, President & executive office, Congressional committees, Interest groups.`,
+        viExample: `Sau đánh giá cho thấy người cao tuổi gặp khó khi đặt lịch online, văn phòng bổ sung thêm khung giờ tiếp nhận trực tiếp (walk-in slots).`,
+        enExample: `After review, the office adds walk-in slots for applicants needing in-person access.`
+      }
+    };
+
+    const STRUCTURE_DATA = {
+      unitary: {
+        title: `Unitary System — “One Big Chair” (Hệ thống Đơn nhất)`,
+        viDesc: `Toàn bộ quyền lực tối cao tập trung ở chính quyền trung ương. Chính quyền địa phương chỉ là cấp hành chính thực thi và nhận quyền hạn do trung ương ủy quyền hoặc phân cấp.`,
+        enDesc: `Sovereign power is concentrated in a single central government; subnational units exercise only delegated powers.`,
+        examples: `Việt Nam, Pháp, Nhật Bản, Vương quốc Anh (trước phân quyền Scotland).`
+      },
+      federal: {
+        title: `Federal System — “Set of Chairs” (Hệ thống Liên bang)`,
+        viDesc: `Quyền lực được Hiến pháp phân chia giữa chính quyền liên bang (trung ương) và các bang/tỉnh có quyền tự quản rộng rãi cùng cơ quan lập pháp riêng. Hai cấp cùng tồn tại, phối hợp và cân bằng lẫn nhau như bộ ghế quanh bàn (Exercise 2.1).`,
+        enDesc: `Power is constitutionally divided between a central government and semi-autonomous states/provinces with their own legislatures, balancing each other like a set of chairs around a table.`,
+        examples: `Hoa Kỳ (USA), Úc (Australia), Cộng hòa Liên bang Đức (Germany).`
+      },
+      confederal: {
+        title: `Confederal System — “Many Different Chairs” (Hệ thống Liên minh / Hợp bang)`,
+        viDesc: `Liên minh lỏng lẻo của các quốc gia/bang độc lập. Quyền lực gốc nằm ở từng bang thành viên; chính quyền trung ương chỉ có thẩm quyền hạn chế do các bang trao để giải quyết nhu cầu chung.`,
+        enDesc: `An association of independent states where sovereignty remains in each member state and central authority derives solely from them.`,
+        examples: `Cộng đồng các Quốc gia Độc lập (CIS), Hệ thống bang Thụy Sĩ lịch sử, Confederate States of America (1861–1865).`
+      }
+    };
+
+    const VN_PROCESS_DATA = {
+      na: [
+        { vi: `1. Lập đề nghị xây dựng luật`, en: `1. Legislative Initiative & Proposal`, detailVi: `Chủ thể có quyền (Chính phủ, ĐBQH, TANDTC, VKSNDTC, MTTQ...) trình đề nghị kèm đánh giá tác động chính sách (RIA).`, detailEn: `Authorized bodies submit bill proposals with regulatory impact assessment.` },
+        { vi: `2. Soạn thảo & Lấy ý kiến`, en: `2. Drafting & Public Consultation`, detailVi: `Ban soạn thảo xây dựng dự thảo luật, lấy ý kiến bộ ngành, địa phương, chuyên gia, người dân và đăng tải công khai.`, detailEn: `Drafting committee writes bill and gathers stakeholder/public feedback.` },
+        { vi: `3. Thẩm định & Trình dự án`, en: `3. Appraisal & Submission`, detailVi: `Bộ Tư pháp thẩm định; Chính phủ xem xét trình Quốc hội; Ủy ban của Quốc hội tiến hành thẩm tra.`, detailEn: `Ministry of Justice appraises; Government submits; NA Committee reviews.` },
+        { vi: `4. Quốc hội thảo luận & thông qua`, en: `4. NA Debate & Adoption`, detailVi: `Thường qua 1–2 kỳ họp Quốc hội để thảo luận, chỉnh lý và biểu quyết thông qua (quá nửa tổng số ĐBQH; 2/3 với Hiến pháp).`, detailEn: `Debated across NA sessions and passed by majority vote.` },
+        { vi: `5. Chủ tịch nước công bố luật`, en: `5. Presidential Promulgation`, detailVi: `Chủ tịch nước ký Lệnh công bố luật chậm nhất 15 ngày kể từ ngày thông qua.`, detailEn: `State President promulgates the enacted law.` },
+        { vi: `6. Ban hành văn bản hướng dẫn & Thi hành`, en: `6. Sub-law Guidance & Enforcement`, detailVi: `Chính phủ ban hành Nghị định, Bộ ban hành Thông tư hướng dẫn và tổ chức thực thi.`, detailEn: `Government/Ministries issue decrees/circulars and execute.` }
+      ],
+      gov: [
+        { vi: `1. Đề xuất & Lập dự thảo`, en: `1. Proposal & Drafting`, detailVi: `Bộ, cơ quan ngang bộ được phân công chủ trì xây dựng dự thảo Nghị định/Nghị quyết kèm báo cáo đánh giá tác động.`, detailEn: `Assigned ministry drafts decree/resolution with impact analysis.` },
+        { vi: `2. Lấy ý kiến & Thẩm định`, en: `2. Consultation & Appraisal`, detailVi: `Lấy ý kiến bộ ngành liên quan, đối tượng chịu tác động và gửi Bộ Tư pháp thẩm định tính hợp hiến, hợp pháp.`, detailEn: `Inter-agency/public consultation and Ministry of Justice appraisal.` },
+        { vi: `3. Chính phủ thảo luận & Thông qua`, en: `3. Cabinet Deliberation & Approval`, detailVi: `Phiên họp Chính phủ thảo luận, biểu quyết thông qua theo đa số; Thủ tướng Chính phủ ký ban hành.`, detailEn: `Government cabinet votes by majority; Prime Minister signs.` },
+        { vi: `4. Tổ chức thực thi & Kiểm tra`, en: `4. Implementation & Monitoring`, detailVi: `Các Bộ và UBND các cấp triển khai thi hành, theo dõi và tổng kết đánh giá hiệu quả.`, detailEn: `Ministries and local People's Committees implement and monitor.` }
+      ],
+      ppc: [
+        { vi: `1. Đề xuất xây dựng Nghị quyết`, en: `1. Resolution Proposal`, detailVi: `UBND cấp tỉnh hoặc các Ban của HĐND đề xuất ban hành nghị quyết giải quyết vấn đề kinh tế-xã hội, ngân sách địa phương.`, detailEn: `Provincial People's Committee or Council committees propose local resolution.` },
+        { vi: `2. Soạn thảo, Lấy ý kiến & Thẩm định`, en: `2. Drafting, Consultation & Appraisal`, detailVi: `Sở chuyên ngành soạn thảo, lấy ý kiến cơ quan/cộng đồng địa phương và Sở Tư pháp thẩm định.`, detailEn: `Provincial department drafts; Provincial Dept of Justice appraises.` },
+        { vi: `3. Thẩm tra & HĐND thông qua`, en: `3. Committee Review & Council Vote`, detailVi: `Ban chuyên trách của HĐND tỉnh thẩm tra; kỳ họp HĐND tỉnh thảo luận, biểu quyết thông qua và Chủ tịch HĐND ký chứng thực.`, detailEn: `PPC committee reviews; Provincial People's Council debates and adopts.` },
+        { vi: `4. UBND tổ chức thực hiện`, en: `4. Provincial Implementation`, detailVi: `UBND cấp tỉnh và chính quyền cơ sở triển khai nghị quyết vào thực tiễn địa phương.`, detailEn: `Provincial People's Committee executes and reports outcomes.` }
+      ]
+    };
+
+    const PART1_QUESTIONS = {
+      q1: {
+        minutes: 25,
+        viPrompt: `<strong>Question 1 (20 điểm — Chương 1):</strong><br>(a) (10 điểm) Định nghĩa mục tiêu chính sách (policy goal) và công cụ chính sách (policy instrument).<br>(b) (10 điểm) Đưa ra một ví dụ thực tế của riêng bạn nêu rõ một mục tiêu và giải thích cách hai công cụ khác nhau có thể cùng theo đuổi mục tiêu đó.`,
+        enPrompt: `<strong>Question 1 (20 points — Chapter 1):</strong><br>(a) (10 pts) Define a policy goal and a policy instrument.<br>(b) (10 pts) Give one practical example of your own that states a goal and explains how two different instruments could pursue it.`,
+        rubric: [
+          { id: `r1_1`, vi: `Định nghĩa chính xác Policy Goal (trạng thái cần cải thiện)`, en: `Accurate definition of Policy Goal` },
+          { id: `r1_2`, vi: `Định nghĩa chính xác Policy Instrument (phương tiện/cơ chế)`, en: `Accurate definition of Policy Instrument` },
+          { id: `r1_3`, vi: `Nêu ví dụ thực tế cụ thể gắn với 1 mục tiêu rõ ràng`, en: `Concrete example with 1 clear goal` },
+          { id: `r1_4`, vi: `Phân tích cách 2 công cụ khác nhau vận hành & bổ trợ`, en: `Explain how 2 distinct instruments pursue the goal` }
+        ],
+        modelVi: `<strong>(a)</strong> <em>Policy goal</em> là trạng thái cụ thể cần cải thiện hoặc kết quả mong muốn đạt được thông qua can thiệp công. <em>Policy instrument</em> là phương tiện hoặc cơ chế mà chính phủ sử dụng để tác động hành vi và đạt mục tiêu đó (Kraft &amp; Furlong; Schneider &amp; Ingram).<br><strong>(b) Ví dụ — An toàn cổng trường (School Crossings — Final Exam Revision):</strong> Mục tiêu là giảm tai nạn giao thông cho học sinh qua đường giờ tan học. <em>Công cụ 1 — Regulation:</em> Ban hành quy định giới hạn tốc độ tối đa 30 km/h trước cổng trường kèm phạt nguội (thay đổi hành vi lái xe bằng cưỡng chế pháp lý). <em>Công cụ 2 — Direct Public Management:</em> Bố trí nhân viên điều phối qua đường (crossing guard) trực tiếp dẫn học sinh sang đường tại điểm giao cắt (cung cấp dịch vụ bảo vệ trực tiếp). Cả hai cùng hướng tới một mục tiêu qua cơ chế khác nhau.`,
+        modelEn: `<strong>(a)</strong> A <em>policy goal</em> states what condition should improve. A <em>policy instrument</em> is the means/mechanism government uses to achieve that goal.<br><strong>(b) Example — School Crossings:</strong> Goal: make school crossings safer for students. <em>Instrument 1 (Regulation):</em> Set a binding lower speed limit with fines to deter speeding. <em>Instrument 2 (Direct Public Management):</em> Station a paid crossing guard to physically manage crossings. Both serve the same goal through distinct mechanisms.`
+      },
+      q2: {
+        minutes: 25,
+        viPrompt: `<strong>Question 2 (25 điểm — Chương 2):</strong><br>(a) (15 điểm) Định nghĩa chính phủ (government). Trình bày ý nghĩa của việc chính phủ cung cấp dịch vụ công (provide public services) và duy trì trật tự công cộng (maintain public order).<br>(b) (10 điểm) Đưa ra một ví dụ thực tế của riêng bạn thể hiện cả hai chức năng này trong cùng một bối cảnh.`,
+        enPrompt: `<strong>Question 2 (25 points — Chapter 2):</strong><br>(a) (15 pts) Define government. State what it means for government to provide public services and to maintain public order.<br>(b) (10 pts) Give one practical example of your own showing both functions in the same setting.`,
+        rubric: [
+          { id: `r2_1`, vi: `Định nghĩa chính phủ & thẩm quyền hợp pháp`, en: `Define government & legitimate authority` },
+          { id: `r2_2`, vi: `Giải thích chức năng cung cấp dịch vụ công`, en: `Explain providing public services` },
+          { id: `r2_3`, vi: `Giải thích chức năng duy trì trật tự công cộng`, en: `Explain maintaining public order` },
+          { id: `r2_4`, vi: `Ví dụ thể hiện ĐỒNG THỜI cả hai chức năng trong 1 bối cảnh`, en: `One setting showing BOTH functions simultaneously` }
+        ],
+        modelVi: `<strong>(a)</strong> <em>Government</em> là hệ thống thiết chế và quan chức nắm quyền lực hợp pháp ban hành quy tắc ràng buộc xã hội. <em>Provide public services</em> là tổ chức/cung ứng hàng hóa dịch vụ thiết yếu phục vụ phúc lợi cộng đồng mà thị trường khó đảm bảo công bằng. <em>Maintain public order</em> là ban hành và thực thi pháp luật, bảo vệ an ninh, tài sản và quyền công dân.<br><strong>(b) Ví dụ — Bệnh viện công / Trường học công cộng đô thị (hoặc Công viên thành phố):</strong> Tại một công viên công cộng đô thị: chính quyền thực hiện <em>cung cấp dịch vụ công</em> khi đầu tư bảo trì không gian xanh, chiếu sáng, nhà vệ sinh miễn phí cho mọi người dân; đồng thời thực hiện <em>duy trì trật tự công cộng</em> thông qua lực lượng bảo vệ/cảnh sát tuần tra, nội quy cấm xả rác, cấm gây rối an ninh và xử phạt vi phạm nhằm bảo đảm môi trường an toàn cho người sử dụng.`,
+        modelEn: `<strong>(a)</strong> <em>Government</em> comprises formal institutions with legitimate authority to make binding rules. <em>Public services</em> provide essential collective goods equitably; <em>public order</em> enforces laws and protects safety.<br><strong>(b) Example — Municipal Public Park / Public School:</strong> In a city park, municipal staff maintain green spaces, lighting, and free facilities (<em>public service</em>), while park police and enforceable ordinances against vandalism or violence ensure visitor safety (<em>public order</em>).`
+      },
+      q3: {
+        minutes: 35,
+        viPrompt: `<strong>Question 3 (25 điểm — Chương 3):</strong><br>(a) (10 điểm) Dùng một ví dụ thực tế của riêng bạn để cho thấy các quan chức công quyền định nghĩa một vấn đề và phát triển các phương án phản hồi khả dĩ.<br>(b) (15 điểm) So sánh hai phương án đó dựa trên tiêu chí hiệu suất (efficiency) và công bằng (equity). Giải thích lựa chọn của bạn và nêu một giả định (assumption) có ý nghĩa quyết định đối với lựa chọn đó.`,
+        enPrompt: `<strong>Question 3 (25 points — Chapter 3):</strong><br>(a) (10 pts) Use one practical example of your own to show how public officials define a problem and develop possible responses.<br>(b) (15 pts) Compare the two responses using efficiency and equity. Explain your choice and one assumption that matters to it.`,
+        rubric: [
+          { id: `r3_1`, vi: `Minh họa rõ cách định nghĩa vấn đề bằng dữ liệu/bối cảnh`, en: `Show problem definition with evidence` },
+          { id: `r3_2`, vi: `Nêu 2 phương án phản hồi khác biệt rõ rệt`, en: `Develop 2 distinct policy responses` },
+          { id: `r3_3`, vi: `So sánh trực diện bằng Efficiency vs. Equity`, en: `Compare using efficiency AND equity` },
+          { id: `r3_4`, vi: `Lý giải lựa chọn + 1 giả định then chốt (key assumption)`, en: `Justify choice + 1 decisive assumption` }
+        ],
+        modelVi: `<strong>(a) Định nghĩa vấn đề &amp; Phương án (Ví dụ: Ùn tắc tại văn phòng dịch vụ công / Giao thông đô thị):</strong> Qua nhật ký tiếp nhận, cán bộ thấy người dân phải chờ trung bình 75 phút để làm thủ tục hành chính do dồn vào khung 8h–10h sáng. Hai phương án được xây dựng: <em>PA1:</em> Triển khai hệ thống đặt lịch hẹn trực tuyến (Appointment system); <em>PA2:</em> Tuyển thêm nhân sự mở quầy phục vụ thứ hai.<br><strong>(b) So sánh Efficiency vs. Equity &amp; Giả định:</strong> <em>PA1</em> đạt <strong>Efficiency</strong> cao hơn (chi phí phần mềm thấp, phân bổ đều luồng khách không cần tăng biên chế dài hạn), nhưng có rủi ro giảm <strong>Equity</strong> nếu người cao tuổi hoặc người thiếu smartphone không đặt được lịch. <em>PA2</em> bảo đảm <strong>Equity</strong> tiếp cận trực tiếp tốt hơn nhưng chi phí tiền lương cố định lớn hơn (kém hiệu suất ngân sách).<br><strong>Lựa chọn &amp; Giả định:</strong> Chọn PA1 kèm 10–15% khung giờ walk-in cho người yếu thế. <em>Giả định quan trọng:</em> Đa số công dân dưới 60 tuổi có khả năng dùng điện thoại/cổng trực tuyến ổn định và hệ thống phần mềm không bị nghẽn.`,
+        modelEn: `<strong>(a) Problem &amp; Alternatives (City Service Office Queues):</strong> Logs show 75-minute waits during morning peaks. Officials formulate <em>Option 1:</em> Online appointment system vs. <em>Option 2:</em> Opening a second staffed counter.<br><strong>(b) Efficiency vs. Equity &amp; Assumption:</strong> <em>Option 1</em> yields higher <strong>efficiency</strong> (lower recurring payroll cost) but risks lower <strong>equity</strong> for digitally excluded seniors. <em>Option 2</em> preserves walk-in <strong>equity</strong> at higher fiscal cost. <strong>Choice:</strong> Option 1 with reserved walk-in slots; <em>key assumption:</em> most applicants have internet access and staff can triage urgent walk-ins smoothly.`
+      }
+    };
+
+    const EXTENDED_CASES = {
+      cross: {
+        title: `School Crossings Safety (An toàn cổng trường — Final Exam Revision)`,
+        viBody: `<strong>Vấn đề:</strong> Tốc độ xe giờ tan trường cao gây nguy cơ tai nạn cho học sinh.<br><strong>So sánh công cụ:</strong> (1) <em>Regulation</em> (giới hạn tốc độ 30 km/h) chi phí triển khai thấp (<em>Efficiency</em> cao) nhưng phụ thuộc ý thức lái xe và camera phạt nguội; (2) <em>Direct Service</em> (nhân viên gác đường) tốn chi phí lương nhưng bảo vệ trực tiếp trẻ nhỏ chưa có kỹ năng sang đường (<em>Equity &amp; Effectiveness</em> cao cho học sinh tiểu học).`,
+        enBody: `<strong>Problem:</strong> High traffic speeds endanger students outside schools. <strong>Comparison:</strong> Speed limit (<em>Regulation</em>) is low-cost (efficient) but relies on compliance; crossing guard (<em>Direct service</em>) costs more payroll but directly protects young children (high equity &amp; effectiveness).`
+      },
+      queue: {
+        title: `City Service Office Queues (7-Stage Cycle Case — Final Exam Revision)`,
+        viBody: `<strong>Vấn đề:</strong> Quá tải xếp hàng tại bộ phận một cửa.<br><strong>Chu trình 7 bước:</strong> Từ ghi nhận số liệu xếp hàng (1) &rarr; đưa vào nghị sự văn phòng (2) &rarr; so sánh đặt lịch hẹn vs. mở thêm quầy (3) &rarr; phê duyệt hệ thống hẹn (4) &rarr; vận hành thông báo (5) &rarr; đối chiếu thời gian chờ với mục tiêu (6) &rarr; bổ sung khung giờ tiếp nhận trực tiếp walk-in slots (7).`,
+        enBody: `<strong>Cycle Walkthrough:</strong> Queue logs (1) &rarr; work agenda (2) &rarr; compare appointments vs. 2nd counter (3) &rarr; approve appointments (4) &rarr; notify applicants (5) &rarr; compare wait times to target (6) &rarr; add walk-in slots after review (7).`
+      },
+      park: {
+        title: `Urban Peak Parking & Climate Policy Trade-offs (Kraft & Furlong / Revision)`,
+        viBody: `<strong>Cơ chế thị trường vs. Quy định hành chính:</strong> Tăng giá đỗ xe giờ cao điểm (<em>Market mechanism</em>) phân bổ chỗ đỗ hiệu quả bằng tín hiệu giá nhưng có thể gây bất bình đẳng cho người thu nhập thấp (tính <em>regressive</em> tương tự thuế gián thu trong Dye 11.3.1) nếu thiếu giao thông công cộng thay thế. Tương tự trong chính sách biến đổi khí hậu (Kraft &amp; Furlong), chính phủ phải cân bằng giữa hành động tăng dần chi phí thấp (<em>incrementalism</em>) và hành động mạnh giảm phát thải nhanh nhưng tốn kém ngân sách.`,
+        enBody: `<strong>Market Pricing vs. Equity:</strong> Peak parking fees efficiently allocate scarce curb space but can disproportionately burden low-income drivers unless transit alternatives exist. Likewise, climate policy weighs low-cost incrementalism against costly rapid decarbonization (Kraft &amp; Furlong).`
+      }
+    };
+
+    let blueprintChartInstance = null;
+    let cbaChartInstance = null;
+    let timerInterval = null;
+    let timerSecondsLeft = 25 * 60;
+    let timerRunning = false;
+
+    // =========================================================================
+    // PERSISTENCE HELPERS (notebookAppApi)
+    // =========================================================================
+    async function saveAppState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (e) {
+          // Non-fatal fallback in preview
+        }
+      }
+    }
+
+    // =========================================================================
+    // HOISTED INTERACTIVE HANDLERS
+    // =========================================================================
+    function setLanguage(lang) {
+      appState.lang = lang;
+      document.body.setAttribute(`data-lang`, lang);
+      document.documentElement.setAttribute(`lang`, lang === `en` ? `en` : `vi`);
+
+      const ids = [`vi`, `en`, `bi`];
+      ids.forEach(function (id) {
+        const btn = document.getElementById(`lang-btn-` + id);
+        if (btn) btn.classList.toggle(`is-active`, id === lang);
+      });
+
+      const pad = document.getElementById(`essay-pad`);
+      if (pad) {
+        pad.placeholder = lang === `en`
+          ? `Write Part (a) Recall and Part (b) Concrete Example + Justification here...`
+          : (lang === `bi`
+            ? `Viết phần (a) Lý thuyết & phần (b) Ví dụ thực tế + Lập luận (EN/VI)...`
+            : `Gõ phần (a) Lý thuyết và phần (b) Ví dụ thực tế + Lập luận tại đây...`);
+      }
+
+      renderCycleDetail(appState.activeCycleStage);
+      renderStructureDetail(appState.activeStructure);
+      renderVnProcess(appState.activeVnProcess);
+      renderPart1Question(appState.activePart1Q);
+      renderCaseStudy(appState.activeCase);
+      updateCbaDisplay();
+      updateProgressUI();
+      saveAppState();
+    }
+
+    function toggleTopic(chkId) {
+      const input = document.getElementById(chkId);
+      if (!input) return;
+      appState.checkedTopics[chkId] = !!input.checked;
+      const wrap = document.getElementById(chkId.replace(`chk-`, `chk-wrap-`));
+      if (wrap) wrap.classList.toggle(`is-done`, !!input.checked);
+      updateProgressUI();
+      saveAppState();
+    }
+
+    function updateProgressUI() {
+      const topicIds = [`chk-0`, `chk-1`, `chk-2`, `chk-3`, `chk-4`, `chk-5`];
+      let done = 0;
+      topicIds.forEach(function (id) {
+        const checked = !!appState.checkedTopics[id];
+        if (checked) done++;
+        const el = document.getElementById(id);
+        if (el) el.checked = checked;
+        const wrap = document.getElementById(id.replace(`chk-`, `chk-wrap-`));
+        if (wrap) wrap.classList.toggle(`is-done`, checked);
+      });
+      const pct = Math.round((done / topicIds.length) * 100);
+      const fill = document.getElementById(`progress-fill`);
+      if (fill) fill.style.width = pct + `%`;
+      const txt = document.getElementById(`progress-text`);
+      if (txt) {
+        txt.textContent = appState.lang === `en`
+          ? `${done} / ${topicIds.length} MODULES`
+          : `${done} / ${topicIds.length} MỤC ĐÃ ÔN`;
+      }
+    }
+
+    function switchCh1Matrix(tab) {
+      const tabs = [`types`, `inst`, `func`];
+      tabs.forEach(function (t) {
+        const btn = document.getElementById(`ch1-tab-` + t);
+        const panel = document.getElementById(`ch1-panel-` + t);
+        if (btn) btn.classList.toggle(`is-active`, t === tab);
+        if (panel) panel.style.display = t === tab ? (t === `inst` ? `grid` : `block`) : `none`;
+      });
+    }
+
+    function selectCycleStage(stage) {
+      appState.activeCycleStage = stage;
+      const container = document.getElementById(`cycle-buttons`);
+      if (container) {
+        const btns = container.querySelectorAll(`.step-stage-btn`);
+        btns.forEach(function (b, idx) {
+          b.classList.toggle(`is-active`, idx + 1 === stage);
+        });
+      }
+      renderCycleDetail(stage);
+      saveAppState();
+    }
+
+    function renderCycleDetail(stage) {
+      const box = document.getElementById(`cycle-detail`);
+      const d = CYCLE_DATA[stage];
+      if (!box || !d) return;
+      box.innerHTML = `
+        <div class="card-header-row">
+          <h4 class="sub-heading" style="margin:0;">
+            <span class="t-vi">${d.viTitle}</span>
+            <span class="t-en">${d.enTitle}</span>
+          </h4>
+          <span class="tag tag--ink">STAGE ${stage} / 7</span>
+        </div>
+        <p style="margin:0;">
+          <span class="b-vi"><strong>Nhiệm vụ chính:</strong> ${d.viTask}</span>
+          <span class="b-en"><strong>Main Task:</strong> ${d.enTask}</span>
+        </p>
+        <div class="grid-2" style="margin-top: var(--space-xs);">
+          <div class="card card--paper">
+            <div class="kicker"><span class="t-vi">CHỦ THỂ THAM GIA</span><span class="t-en">PARTICIPANTS</span></div>
+            <p style="margin:0; font-size:0.88rem;"><span class="b-vi">${d.viParticipants}</span><span class="b-en">${d.enParticipants}</span></p>
+          </div>
+          <div class="card card--paper">
+            <div class="kicker"><span class="t-vi">VÍ DỤ MINH HỌA</span><span class="t-en">EXAMPLE</span></div>
+            <p style="margin:0; font-size:0.88rem;"><span class="b-vi">${d.viExample}</span><span class="b-en">${d.enExample}</span></p>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectStructure(key) {
+      appState.activeStructure = key;
+      [`unitary`, `federal`, `confederal`].forEach(function (k) {
+        const btn = document.getElementById(`struct-btn-` + k);
+        if (btn) btn.classList.toggle(`is-active`, k === key);
+      });
+      renderStructureDetail(key);
+      saveAppState();
+    }
+
+    function renderStructureDetail(key) {
+      const box = document.getElementById(`struct-detail`);
+      const d = STRUCTURE_DATA[key];
+      if (!box || !d) return;
+
+      let svgSchematic = ``;
+      if (key === `unitary`) {
+        svgSchematic = `<svg viewBox="0 0 260 56" width="220" height="48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="85" y="6" width="90" height="44" fill="var(--coral)" stroke="var(--ink-black)" stroke-width="1.5"/><text x="130" y="33" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="var(--ink-black)">CENTRAL</text></svg>`;
+      } else if (key === `federal`) {
+        svgSchematic = `<svg viewBox="0 0 260 56" width="220" height="48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="10" y="12" width="65" height="34" fill="var(--surface-container)" stroke="var(--ink-black)" stroke-width="1.2"/><text x="42" y="33" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--ink-black)">STATE</text><rect x="97" y="6" width="66" height="44" fill="var(--coral)" stroke="var(--ink-black)" stroke-width="1.5"/><text x="130" y="33" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="var(--ink-black)">FEDERAL</text><rect x="185" y="12" width="65" height="34" fill="var(--surface-container)" stroke="var(--ink-black)" stroke-width="1.2"/><text x="217" y="33" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--ink-black)">STATE</text></svg>`;
+      } else {
+        svgSchematic = `<svg viewBox="0 0 260 56" width="220" height="48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="8" y="6" width="72" height="40" fill="var(--coral)" stroke="var(--ink-black)" stroke-width="1.5"/><text x="44" y="30" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="var(--ink-black)">STATE A</text><rect x="94" y="18" width="72" height="28" fill="var(--surface-container)" stroke="var(--ink-black)" stroke-width="1" stroke-dasharray="3 2"/><text x="130" y="36" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="var(--ink-black)">UNION</text><rect x="180" y="6" width="72" height="40" fill="var(--coral)" stroke="var(--ink-black)" stroke-width="1.5"/><text x="216" y="30" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="var(--ink-black)">STATE B</text></svg>`;
+      }
+
+      box.innerHTML = `
+        <div class="card-header-row">
+          <div style="font-family: var(--font-headline); font-weight: 700; color: var(--ink-black);">${d.title}</div>
+          ${svgSchematic}
+        </div>
+        <p style="margin:0; font-size:0.9rem;"><span class="b-vi">${d.viDesc}</span><span class="b-en">${d.enDesc}</span></p>
+        <p style="margin:0; font-size:0.86rem;"><strong><span class="t-vi">Ví dụ:</span><span class="t-en">Examples:</span></strong> ${d.examples}</p>
+      `;
+    }
+
+    function selectVnProcess(proc) {
+      appState.activeVnProcess = proc;
+      [`na`, `gov`, `ppc`].forEach(function (p) {
+        const btn = document.getElementById(`vn-proc-` + p);
+        if (btn) btn.classList.toggle(`is-active`, p === proc);
+      });
+      renderVnProcess(proc);
+      saveAppState();
+    }
+
+    function renderVnProcess(proc) {
+      const box = document.getElementById(`vn-proc-detail`);
+      const steps = VN_PROCESS_DATA[proc];
+      if (!box || !steps) return;
+      let html = `<div class="grid-2">`;
+      steps.forEach(function (st) {
+        html += `
+          <div class="card">
+            <div style="font-family: var(--font-headline); font-weight: 700; color: var(--ink-black);">
+              <span class="t-vi">${st.vi}</span>
+              <span class="t-en">${st.en}</span>
+            </div>
+            <p style="margin:0; font-size:0.88rem;">
+              <span class="b-vi">${st.detailVi}</span>
+              <span class="b-en">${st.detailEn}</span>
+            </p>
+          </div>
+        `;
+      });
+      html += `</div>`;
+      box.innerHTML = html;
+    }
+
+    // =========================================================================
+    // CBA DUAL-INPUT SYNC & CHART
+    // =========================================================================
+    function syncCbaFromSlider(key, val) {
+      const numEl = document.getElementById(`cba-` + key + `-num`);
+      if (numEl) numEl.value = val;
+      appState.cba[key] = parseFloat(val) || 0;
+      updateCbaDisplay();
+      saveAppState();
+    }
+
+    function syncCbaFromNumber(key, val) {
+      const sliderEl = document.getElementById(`cba-` + key + `-slider`);
+      const parsed = parseFloat(val);
+      if (!isNaN(parsed) && sliderEl) {
+        sliderEl.value = parsed;
+        appState.cba[key] = parsed;
+        updateCbaDisplay();
+        saveAppState();
+      }
+    }
+
+    function updateCbaDisplay() {
+      const rPct = appState.cba.r;
+      const r = rPct / 100;
+      const c0 = appState.cba.c0;
+      const b = appState.cba.b;
+      const c = appState.cba.c;
+      const n = Math.max(1, Math.round(appState.cba.n));
+
+      const labels = [`t=0`];
+      const pvs = [-c0];
+      let npv = -c0;
+
+      for (let t = 1; t <= n; t++) {
+        const net = b - c;
+        const pv = net / Math.pow(1 + r, t);
+        npv += pv;
+        labels.push(`t=${t}`);
+        pvs.push(Number(pv.toFixed(2)));
+      }
+
+      const disp = document.getElementById(`cba-npv-display`);
+      if (disp) {
+        const sign = npv >= 0 ? `+` : ``;
+        disp.textContent = `${sign}${npv.toFixed(2)} ` + (appState.lang === `en` ? `units` : `tỷ đồng`);
+      }
+
+      const verdict = document.getElementById(`cba-verdict`);
+      if (verdict) {
+        if (npv > 0) {
+          verdict.className = `status-banner status-banner--ok`;
+          verdict.innerHTML = `<span class="t-vi">NPV &gt; 0: KHẢ THI KINH TẾ — Lợi ích xã hội ròng vượt chi phí hiện tại.</span><span class="t-en">NPV &gt; 0: ECONOMICALLY FEASIBLE — Net present benefits exceed costs.</span>`;
+        } else {
+          verdict.className = `status-banner status-banner--warn`;
+          verdict.innerHTML = `<span class="t-vi">NPV ≤ 0: KHÔNG HIỆU QUẢ VỀ TÀI CHÍNH THUẦN TÚY — Cần xem xét thêm yếu tố Equity hoặc CEA.</span><span class="t-en">NPV ≤ 0: NEGATIVE NET RETURN — Consider equity or CEA if benefits are non-monetary.</span>`;
+        }
+      }
+
+      renderCbaChart(labels, pvs);
+    }
+
+    function renderCbaChart(labels, pvs) {
+      const canvas = document.getElementById(`cbaChart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+      const styles = getComputedStyle(document.documentElement);
+      const coral = styles.getPropertyValue(`--coral`).trim();
+      const ink = styles.getPropertyValue(`--ink-black`).trim();
+      const pos = styles.getPropertyValue(`--positive`).trim();
+
+      const bgColors = pvs.map(function (v) { return v < 0 ? coral : pos; });
+
+      if (cbaChartInstance) {
+        cbaChartInstance.data.labels = labels;
+        cbaChartInstance.data.datasets[0].data = pvs;
+        cbaChartInstance.data.datasets[0].backgroundColor = bgColors;
+        cbaChartInstance.update();
+        return;
+      }
+
+      cbaChartInstance = new Chart(canvas, {
+        type: `bar`,
+        data: {
+          labels: labels,
+          datasets: [{
+            label: `PV Net Cash Flow`,
+            data: pvs,
+            backgroundColor: bgColors,
+            borderColor: ink,
+            borderWidth: 1.5
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            y: { grid: { color: styles.getPropertyValue(`--outline-variant`).trim() } },
+            x: { grid: { display: false } }
+          }
+        }
+      });
+    }
+
+    // =========================================================================
+    // ESSAY EXAM LAB (PART I & PART II)
+    // =========================================================================
+    function selectPart1Question(qKey) {
+      appState.activePart1Q = qKey;
+      [`q1`, `q2`, `q3`].forEach(function (k) {
+        const btn = document.getElementById(`exam-tab-` + k);
+        if (btn) btn.classList.toggle(`is-active`, k === qKey);
+      });
+      renderPart1Question(qKey);
+      resetExamTimer();
+      saveAppState();
+    }
+
+    function renderPart1Question(qKey) {
+      const q = PART1_QUESTIONS[qKey];
+      if (!q) return;
+
+      const promptBox = document.getElementById(`part1-prompt-box`);
+      if (promptBox) {
+        promptBox.innerHTML = `<p style="margin:0;"><span class="b-vi">${q.viPrompt}</span><span class="b-en">${q.enPrompt}</span></p>`;
+      }
+
+      const modelBox = document.getElementById(`part1-model-answer`);
+      if (modelBox) {
+        modelBox.innerHTML = `<p style="margin:0; font-size:0.88rem;"><span class="b-vi">${q.modelVi}</span><span class="b-en">${q.modelEn}</span></p>`;
+      }
+
+      const pad = document.getElementById(`essay-pad`);
+      if (pad) {
+        pad.value = appState.essays[qKey] || ``;
+        updateWordCount(pad.value);
+      }
+
+      const rubricEl = document.getElementById(`rubric-checklist`);
+      if (rubricEl) {
+        let html = ``;
+        q.rubric.forEach(function (r) {
+          const checked = appState.rubricChecks[r.id] ? `checked` : ``;
+          html += `
+            <label class="topic-check ${checked ? `is-done` : ``}" style="justify-content:flex-start; width:100%;">
+              <input type="checkbox" ${checked} onchange="toggleRubric('${r.id}', this)">
+              <span class="t-vi">${r.vi}</span>
+              <span class="t-en">${r.en}</span>
+            </label>
+          `;
+        });
+        rubricEl.innerHTML = html;
+      }
+    }
+
+    function toggleRubric(rId, el) {
+      appState.rubricChecks[rId] = !!el.checked;
+      if (el.parentElement) el.parentElement.classList.toggle(`is-done`, !!el.checked);
+      saveAppState();
+    }
+
+    function handleEssayInput(val) {
+      appState.essays[appState.activePart1Q] = val;
+      updateWordCount(val);
+      const msg = document.getElementById(`essay-status-msg`);
+      if (msg) {
+        msg.textContent = appState.lang === `en` ? `Draft saved automatically.` : `Đã tự động lưu nháp bài làm.`;
+      }
+      saveAppState();
+    }
+
+    function updateWordCount(text) {
+      const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+      const badge = document.getElementById(`word-count-badge`);
+      if (badge) badge.textContent = `${words} words`;
+    }
+
+    function toggleExamTimer() {
+      const btn = document.getElementById(`timer-toggle-btn`);
+      if (timerRunning) {
+        clearInterval(timerInterval);
+        timerRunning = false;
+        if (btn) btn.innerHTML = `<span class="t-vi">TIẾP TỤC</span><span class="t-en">RESUME</span>`;
+      } else {
+        timerRunning = true;
+        if (btn) btn.innerHTML = `<span class="t-vi">TẠM DỪNG</span><span class="t-en">PAUSE</span>`;
+        timerInterval = setInterval(function () {
+          if (timerSecondsLeft > 0) {
+            timerSecondsLeft--;
+            updateTimerDisplay();
+          } else {
+            clearInterval(timerInterval);
+            timerRunning = false;
+            const msg = document.getElementById(`essay-status-msg`);
+            if (msg) msg.textContent = `Hết thời gian gợi ý cho câu hỏi này!`;
+          }
+        }, 1000);
+      }
+    }
+
+    function resetExamTimer() {
+      clearInterval(timerInterval);
+      timerRunning = false;
+      const q = PART1_QUESTIONS[appState.activePart1Q];
+      timerSecondsLeft = (q ? q.minutes : 25) * 60;
+      updateTimerDisplay();
+      const btn = document.getElementById(`timer-toggle-btn`);
+      if (btn) btn.innerHTML = `<span class="t-vi">BẮT ĐẦU ĐẾM GIỜ</span><span class="t-en">START TIMER</span>`;
+    }
+
+    function updateTimerDisplay() {
+      const m = Math.floor(timerSecondsLeft / 60);
+      const s = timerSecondsLeft % 60;
+      const el = document.getElementById(`timer-display`);
+      if (el) el.textContent = `${String(m).padStart(2, `0`)}:${String(s).padStart(2, `0`)}`;
+    }
+
+    function clearCurrentEssay(btn) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = appState.lang === `en` ? `Click again to clear` : `Bấm lần nữa để xóa`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.innerHTML = `<span class="t-vi">XÓA BÀI VIẾT</span><span class="t-en">CLEAR DRAFT</span>`;
+      appState.essays[appState.activePart1Q] = ``;
+      const pad = document.getElementById(`essay-pad`);
+      if (pad) pad.value = ``;
+      updateWordCount(``);
+      saveAppState();
+    }
+
+    function selectCaseStudy(cKey) {
+      appState.activeCase = cKey;
+      [`cross`, `queue`, `park`].forEach(function (k) {
+        const btn = document.getElementById(`case-btn-` + k);
+        if (btn) btn.classList.toggle(`is-active`, k === cKey);
+      });
+      renderCaseStudy(cKey);
+      saveAppState();
+    }
+
+    function renderCaseStudy(cKey) {
+      const box = document.getElementById(`case-study-detail`);
+      const c = EXTENDED_CASES[cKey];
+      if (!box || !c) return;
+      box.innerHTML = `
+        <div style="font-family: var(--font-headline); font-weight: 700; color: var(--ink-black);">${c.title}</div>
+        <p style="margin:0; font-size:0.9rem;"><span class="b-vi">${c.viBody}</span><span class="b-en">${c.enBody}</span></p>
+      `;
+    }
+
+    function resetAllProgress(btn) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = appState.lang === `en` ? `Confirm Reset?` : `Xác nhận xóa tiến độ?`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.innerHTML = `<span class="t-vi">XÓA TIẾN ĐỘ ÔN</span><span class="t-en">RESET PROGRESS</span>`;
+      appState.checkedTopics = {};
+      appState.rubricChecks = {};
+      updateProgressUI();
+      renderPart1Question(appState.activePart1Q);
+      saveAppState();
+    }
+
+    function exportStudyNotes() {
+      const content = [
+        `PEC3027-E FINAL EXAM REVISION NOTES`,
+        `===================================`,
+        ``,
+        `[Q1 DRAFT]`,
+        appState.essays.q1 || `(Chưa viết)`,
+        ``,
+        `[Q2 DRAFT]`,
+        appState.essays.q2 || `(Chưa viết)`,
+        ``,
+        `[Q3 DRAFT]`,
+        appState.essays.q3 || `(Chưa viết)`
+      ].join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `pec3027e_essay_drafts.txt`
+        });
+      }
+      const msg = document.getElementById(`essay-status-msg`);
+      if (msg) {
+        msg.textContent = appState.lang === `en` ? `Exported essay drafts (.txt).` : `Đã xuất bản nháp bài làm (.txt).`;
+      }
+    }
+
+    // =========================================================================
+    // BLUEPRINT CHART & INITIALIZATION
+    // =========================================================================
+    function renderBlueprintChart() {
+      const canvas = document.getElementById(`examBlueprintChart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+      const styles = getComputedStyle(document.documentElement);
+      const coral = styles.getPropertyValue(`--coral`).trim();
+      const ink = styles.getPropertyValue(`--ink-black`).trim();
+
+      if (blueprintChartInstance) blueprintChartInstance.destroy();
+      blueprintChartInstance = new Chart(canvas, {
+        type: `bar`,
+        data: {
+          labels: [`Q1 (Ch.1)`, `Q2 (Ch.2)`, `Q3 (Ch.3)`, `Q4 (Ch.4)`],
+          datasets: [
+            { label: `Points`, data: [20, 25, 25, 30], backgroundColor: coral, borderColor: ink, borderWidth: 1.5 },
+            { label: `Minutes`, data: [25, 25, 35, 35], backgroundColor: ink, borderColor: ink, borderWidth: 1.5 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            y: { beginAtZero: true, max: 40 }
+          }
+        }
+      });
+    }
+
+    function setupScrollReveal() {
+      const els = document.querySelectorAll(`.reveal`);
+      if (!(`IntersectionObserver` in window)) {
+        els.forEach(function (el) { el.classList.add(`is-visible`); });
+        return;
+      }
+      const obs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-visible`);
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      els.forEach(function (el) { obs.observe(el); });
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.lang) appState.lang = saved.lang;
+            if (saved.checkedTopics) appState.checkedTopics = saved.checkedTopics;
+            if (saved.activeCycleStage) appState.activeCycleStage = saved.activeCycleStage;
+            if (saved.activeStructure) appState.activeStructure = saved.activeStructure;
+            if (saved.activeVnProcess) appState.activeVnProcess = saved.activeVnProcess;
+            if (saved.activePart1Q) appState.activePart1Q = saved.activePart1Q;
+            if (saved.activeCase) appState.activeCase = saved.activeCase;
+            if (saved.essays) appState.essays = Object.assign(appState.essays, saved.essays);
+            if (saved.rubricChecks) appState.rubricChecks = saved.rubricChecks;
+            if (saved.cba) appState.cba = Object.assign(appState.cba, saved.cba);
+          }
+        } catch (e) {
+          // Proceed with defaults
+        }
+      }
+
+      // Sync CBA inputs from state
+      [`r`, `c0`, `b`, `c`, `n`].forEach(function (k) {
+        const s = document.getElementById(`cba-` + k + `-slider`);
+        const num = document.getElementById(`cba-` + k + `-num`);
+        if (s) s.value = appState.cba[k];
+        if (num) num.value = appState.cba[k];
+      });
+
+      setLanguage(appState.lang);
+      selectCycleStage(appState.activeCycleStage);
+      selectStructure(appState.activeStructure);
+      selectVnProcess(appState.activeVnProcess);
+      selectPart1Question(appState.activePart1Q);
+      selectCaseStudy(appState.activeCase);
+      renderBlueprintChart();
+      setupScrollReveal();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+      if (window.renderMathInElement) {
+        window.renderMathInElement(document.body, {
+          delimiters: [
+            { left: `$$`, right: `$$`, display: true },
+            { left: `$`, right: `$`, display: false }
+          ]
+        });
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
